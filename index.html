@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>BieM — Biznes muolaja | Moliya, Audit, Odoo, ERP, CRM va MoySklad</title>
+  <meta name="description" content="Firmalar, korxonalar va savdo obyektlari uchun moliyaviy tahlil, audit, biznesni avtomatlashtirish, Odoo, ERP, CRM va MoySklad joriy etish.">
+  <link rel="canonical" href="https://biznesmuolaja.uz/">
+  <meta name="theme-color" content="#002b56">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://biznesmuolaja.uz/">
+  <meta property="og:title" content="BieM — Biznes muolaja">
+  <meta property="og:description" content="Moliyaviy tahlil, audit, Odoo, ERP, CRM va MoySklad joriy etish.">
+  <meta property="og:image" content="https://biznesmuolaja.uz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="uz_UZ">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "BieM — Biznes muolaja",
+    "url": "https://biznesmuolaja.uz/",
+    "image": "https://biznesmuolaja.uz/og-image.png",
+    "logo": "https://biznesmuolaja.uz/icon-512.png",
+    "telephone": ["+998944223332", "+998903258666"],
+    "email": "amincrmglobal@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Koson tumani", "addressRegion": "Qashqadaryo viloyati", "addressCountry": "UZ" },
+    "sameAs": ["https://t.me/BiznesMuolaja", "https://instagram.com/biznes_muolaja_biem"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+
+  <!-- ANALITIKA: sayt tayyor bo'lgach izohdan chiqaring va o'z ID raqamingizni qo'ying -->
+  <!-- Google Analytics 4
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- Yandex Metrika
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(YANDEX_METRIKA_ID, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  </script>
+  -->
+
+  <style>
+    :root{
+      --navy:#002b56; --navy-deep:#001d3d; --ink:#14263d; --muted:#53657d;
+      --paper:#f4f6f9; --white:#fff; --line:#dbe2ec; --amber:#f2a20c; --amber-soft:#ffe3a8;
+      --serif:'Noto Serif',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:76px}
+    body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    svg{display:block;flex-shrink:0}
+    :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+    .container{width:min(1160px,100% - 40px);margin:0 auto}
+    h1,h2{font-family:var(--serif);font-weight:700;line-height:1.2}
+    h2{font-size:clamp(1.65rem,3vw,2.25rem);color:var(--navy)}
+    h3{font-size:1.06rem;font-weight:700;line-height:1.35;color:var(--navy)}
+    section{padding:80px 0}
+    .alt{background:var(--paper)}
+    .head{max-width:680px;margin-bottom:40px}
+    .head p{color:var(--muted);margin-top:10px}
+
+    /* Ikonkalar: to'q ko'k chiziq, sariq to'ldirish */
+    .ico{width:44px;height:44px;color:var(--navy);fill:currentColor}
+    .ico [opacity]{opacity:1;fill:var(--amber-soft)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--navy)}
+    .brand .mark{height:32px;width:auto}
+    .brand .words{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:11px}
+    .brand .words svg{height:15px;width:auto;margin:0}
+    nav{display:flex;gap:26px;font-weight:500;font-size:.95rem}
+    nav a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+    .actions{display:flex;align-items:center;gap:10px}
+    .lang{position:relative}
+    .lang-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--navy);font:600 .88rem var(--sans);cursor:pointer}
+    .lang-btn svg,.menu-btn svg{width:20px;height:20px;fill:currentColor}
+    .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 30px rgba(0,29,61,.14);overflow:hidden}
+    .lang.open .lang-menu{display:block}
+    .lang-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 16px;font:500 .92rem var(--sans);color:var(--ink);cursor:pointer}
+    .lang-menu button:hover,.lang-menu button.active{background:var(--paper);color:var(--navy);font-weight:700}
+    .menu-btn{display:none}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:8px;font:600 .96rem var(--sans);cursor:pointer;transition:background-color .2s}
+    .btn svg{width:20px;height:20px;fill:currentColor}
+    .btn-amber{background:var(--amber);color:var(--navy-deep)}
+    .btn-amber:hover{background:#ffb52e}
+    .btn-ghost{border:1px solid rgba(255,255,255,.45);color:var(--white)}
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+    .btn-navy{background:var(--navy);color:var(--white)}
+    .btn-navy:hover{background:var(--navy-deep)}
+    .btn:disabled{opacity:.6;cursor:wait}
+    .header-cta{min-height:42px;padding:0 16px;font-size:.9rem}
+
+    /* Hero */
+    .hero{background:var(--navy);color:var(--white);padding:76px 0}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+    .hero h1{font-size:clamp(2.2rem,4.6vw,3.45rem);line-height:1.14;margin-bottom:22px}
+    .hero p{font-size:1.1rem;color:#cbd8ea;max-width:560px;margin-bottom:32px}
+    .btns{display:flex;flex-wrap:wrap;gap:12px}
+
+    /* Biznes ko'rigi (namuna varaq) */
+    .sheet{background:var(--white);color:var(--ink);border-radius:6px;border-top:6px solid var(--amber);padding:24px;box-shadow:0 30px 60px rgba(0,10,30,.35)}
+    .sheet-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;border-bottom:2px solid var(--navy);padding-bottom:12px}
+    .sheet-head strong{font:700 1.2rem var(--serif);color:var(--navy)}
+    .sheet-head span{font-size:.8rem;color:var(--muted)}
+    .row{display:grid;grid-template-columns:1fr auto 112px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+    .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .st{font-size:.78rem;font-weight:600;text-align:center;border-radius:4px;padding:3px 6px}
+    .ok{background:#e1f2ea;color:#12643f}
+    .check{background:#fdefcd;color:#7a5000}
+    .treat{background:#fbe4de;color:#9c2f17}
+    .week{margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+    .week span{font-size:.82rem;color:var(--muted)}
+    .bars{display:flex;align-items:flex-end;gap:7px;height:56px}
+    .bars i{display:block;width:18px;background:#b9c9de;border-radius:2px 2px 0 0}
+    .bars i:last-child{background:var(--navy)}
+
+    /* Nima uchun BieM */
+    .why{border-bottom:1px solid var(--line);padding:36px 0}
+    .why h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .why ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+    .why li{display:flex;gap:14px;align-items:flex-start;font-size:.94rem;font-weight:500;line-height:1.5}
+    .why .ico{width:36px;height:36px}
+
+    /* Muammolar */
+    .probs{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
+    .prob{display:flex;gap:18px}
+    .prob p,.serv p,.who p{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+    /* Xizmatlar */
+    .serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .serv article{background:var(--white);padding:30px}
+    .serv .ico{margin-bottom:18px}
+
+    /* MoySklad */
+    .ms{background:var(--navy-deep);color:var(--white)}
+    .ms-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+    .ms h2{color:var(--white)}
+    .ms p{color:#c4d3e8;margin-top:14px}
+    .ticks{list-style:none;display:grid;gap:12px;margin-top:26px}
+    .ticks li{display:flex;gap:12px;align-items:flex-start}
+    .ticks svg{width:22px;height:22px;margin-top:2px;fill:var(--amber)}
+    .ms-cta{border-left:3px solid var(--amber);padding:4px 0 4px 28px}
+    .ms-cta h3{color:var(--white);font-size:1.25rem}
+    .ms-cta p{margin:10px 0 22px}
+
+    /* Yechimlar */
+    .sol{border-top:2px solid var(--navy)}
+    .sol-row{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .sol-labels{padding:12px 0;font-size:.86rem;font-weight:600;color:var(--muted)}
+    .sol-row h3 small{display:block;font:500 .82rem var(--sans);color:var(--muted);margin-top:4px}
+    .sol-row p span{display:none}
+    .sol-row em{font-style:normal}
+
+    /* Jarayon */
+    .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+    .steps li{counter-increment:s;border-top:2px solid var(--line);padding-top:22px;position:relative}
+    .steps li::before{content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font:700 1rem var(--serif)}
+    .steps h3{margin-top:8px}
+    .steps p{color:var(--muted);font-size:.94rem;margin-top:6px}
+
+    /* Kimlar bilan */
+    .who{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+    .who .ico{margin-bottom:14px}
+
+    /* FAQ */
+    .faq{max-width:820px}
+    details{border-bottom:1px solid var(--line)}
+    details:first-child{border-top:1px solid var(--line)}
+    summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;color:var(--navy)}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:'+';font-size:1.4rem;line-height:1}
+    details[open] summary::after{content:'−'}
+    details p{padding-bottom:18px;color:var(--muted)}
+
+    /* Aloqa */
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+    .list{list-style:none;display:grid;gap:20px}
+    .list li{display:flex;gap:16px;align-items:center}
+    .list .ico{width:34px;height:34px}
+    .list small{display:block;color:var(--muted);font-size:.82rem}
+    .list a,.list strong{display:block;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+    .badge-tg,.badge-ig{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;flex-shrink:0;color:var(--white)}
+    .badge-tg{background:var(--white);color:#229ed9;border-radius:50%}
+    .badge-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+    .badge-tg svg,.badge-ig svg{width:19px;height:19px;fill:currentColor}
+    .badge-tg svg{width:34px;height:34px}
+    .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .social a{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-weight:600;color:var(--navy)}
+    .social a:hover{border-color:var(--navy)}
+    form{display:grid;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px}
+    label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:var(--navy)}
+    input,textarea{width:100%;padding:12px 14px;border:1px solid #c3cedd;border-radius:8px;font:400 1rem var(--sans);color:var(--ink)}
+    input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,43,86,.14)}
+    textarea{min-height:112px;resize:vertical}
+    .honeypot{display:none!important}
+    .status{display:none;padding:12px 14px;border-radius:8px;font-weight:500;font-size:.92rem}
+    .status.success{display:block;background:#e1f2ea;color:#12643f}
+    .status.error{display:block;background:#fbe4de;color:#9c2f17}
+
+    /* Footer */
+    footer{background:var(--navy);color:#c4d3e8;padding:40px 0 96px;font-size:.9rem}
+    .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+    footer .full{height:58px;width:auto;color:var(--white)}
+    .foot-social{display:flex;gap:14px}
+
+    .float{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:#229ed9;color:var(--white);font-weight:600;box-shadow:0 10px 24px rgba(0,29,61,.28)}
+    .float svg{width:36px;height:36px;fill:currentColor}
+    .float{transition:opacity .2s,visibility .2s}
+    .float.hide{opacity:0;visibility:hidden}
+
+    @media (max-width:1140px){.header-cta{display:none}}
+    @media (max-width:940px){
+      .hero-grid,.ms-grid,.contact-grid{grid-template-columns:1fr}
+      .why ul,.steps{grid-template-columns:repeat(2,1fr)}
+      .steps{row-gap:44px}
+      .serv{grid-template-columns:repeat(2,1fr)}
+      .who{grid-template-columns:1fr}
+      .sol-labels{display:none}
+      .sol-row{grid-template-columns:1fr;gap:10px}
+      .sol-row p span{display:block;font-size:.82rem;font-weight:600;color:var(--muted)}
+    }
+    @media (max-width:820px){
+      nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--line);padding:8px 20px 16px;box-shadow:0 18px 30px rgba(0,29,61,.14)}
+      nav.open{display:flex}
+      nav a{padding:11px 0}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width:620px){
+      section{padding:56px 0}
+      .hero{padding:48px 0 56px}
+      .probs,.serv,.why ul,.steps{grid-template-columns:1fr}
+      .btns .btn{width:100%}
+      .sheet{padding:18px 16px}
+      .row{grid-template-columns:1fr auto;gap:4px 12px}
+      .row .st{grid-column:1/-1;justify-self:start;padding:2px 10px}
+      .bars i{width:13px}
+      .ms-cta{padding-left:18px}
+      form{padding:20px}
+      .float{padding:6px}
+      .float span{display:none}
+      .float svg{width:44px;height:44px}
+    }
+    @media (max-width:380px){
+      .brand{gap:8px}.brand .mark{height:24px}.brand .words{padding-left:8px}.brand .words svg{height:11px}
+      .lang-btn svg{display:none}.actions{gap:8px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container bar">
+      <a href="#top" class="brand" aria-label="BieM — Biznes muolaja">
+        <svg class="mark" viewBox="0 0 1530 435" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 584.5 11.4 C 540.6 19.8, 519.1 66.2, 544.0 98.5 C 556.1 114.2, 580.1 121.9, 602.7 117.4 C 615.6 114.9, 626.0 109.1, 636.0 99.1 C 649.3 85.6, 653.5 75.1, 652.8 57.1 C 652.4 48.5, 652.0 46.6, 648.7 40 C 640.1 22.1, 623.1 11.7, 600.7 10.5 C 595.0 10.2, 588.8 10.5, 584.5 11.4 M 958.6 19.2 C 958.3 20.4, 957.8 23.7, 957.4 26.5 L 956.7 31.6 964.6 32.3 C 985.5 33.9, 1001.5 42.6, 1007.0 55.2 C 1010.1 62.2, 1010.1 73.6, 1007.0 88.5 C 1001.6 115.0, 983.1 194.4, 956.4 306 C 946.2 348.3, 944.1 354.3, 935.5 366.5 C 924.7 381.6, 908.3 392.2, 890 396.0 C 884.7 397.0, 879.2 397.9, 877.7 397.9 C 875.2 397.9, 875 398.3, 875 401.8 C 875 404.0, 874.7 407.1, 874.3 408.8 L 873.7 412 951.2 412 C 1015.2 412, 1028.8 411.7, 1029.3 410.6 C 1029.5 409.9, 1030.1 406.8, 1030.5 403.7 L 1031.2 398.1 1026.3 397.5 C 1010.7 395.7, 1002.1 392.9, 993.9 387.2 C 978.9 376.7, 974.3 360.2, 979.7 336.5 C 980.9 331.5, 987.9 300.2, 995.3 267 C 1002.8 233.7, 1012.0 192.3, 1016.0 175 C 1019.9 157.6, 1024.8 135.5, 1026.8 125.7 C 1028.8 115.9, 1030.7 108, 1031.0 108 C 1031.3 108, 1034.2 118.0, 1037.3 130.2 C 1062.6 227.9, 1094.3 348.5, 1108.1 399.7 L 1111.5 411.9 1118.0 411.9 L 1124.6 412 1150.1 372.2 C 1164.2 350.3, 1183.3 320.8, 1192.6 306.5 C 1202.0 292.2, 1216.9 269.2, 1225.8 255.5 C 1234.8 241.7, 1247.8 222.1, 1254.8 211.8 C 1261.7 201.6, 1271.5 186.3, 1276.3 177.8 C 1288.5 156.8, 1320.4 104.1, 1320.7 104.4 C 1321.2 104.9, 1308.4 169.6, 1300.8 204.9 C 1297.0 222.8, 1289.2 260.1, 1283.4 287.9 C 1270.9 348.8, 1270.0 352.1, 1264.7 363 C 1255.9 381.0, 1240.9 391.7, 1218.2 396.1 C 1205.8 398.5, 1207.0 397.5, 1205.4 407.7 L 1204.8 412 1328.7 412 L 1452.6 412 1453.8 405.3 C 1454.5 401.7, 1454.9 398.6, 1454.7 398.5 C 1454.6 398.3, 1449.2 397.5, 1442.8 396.6 C 1424.0 394.1, 1412.5 389.2, 1405.9 380.9 C 1396.8 369.4, 1396.2 359.0, 1402.8 329 C 1417.2 262.6, 1432.9 189.0, 1445.0 130 C 1457.8 67.7, 1459.9 61.3, 1472.3 49.0 C 1481.0 40.3, 1496.9 33.0, 1507.4 32.9 C 1512.2 32.9, 1513.1 31.7, 1513.9 24.6 L 1514.6 18 1425.9 18 L 1337.2 18 1328.4 34.7 C 1303.8 81.5, 1274.1 134.4, 1252.7 169.5 C 1245.8 180.9, 1209.2 236.7, 1198.6 252.2 C 1194.2 258.7, 1190.2 263.6, 1189.8 263.2 C 1189.4 262.8, 1185.5 248.1, 1181.2 230.5 C 1159.5 143.2, 1128.8 21.2, 1128.0 19.2 L 1127.0 17 1043.1 17 L 959.2 17 958.6 19.2 M 108.0 24.7 C 107.3 27.8, 106.7 31.1, 106.6 31.9 C 106.5 33.1, 108.1 33.6, 113.5 34.1 C 130.3 35.6, 141.4 41.5, 145.4 51.2 C 148.0 57.3, 147.4 69.6, 143.9 84.0 C 139.8 100.7, 123.9 156.6, 102.9 228 C 93.4 260.1, 81.7 300.2, 76.8 317 C 66.6 352.2, 65.1 356.6, 59.6 367.4 C 51.6 383.0, 38.8 392.6, 21.1 396.3 C 17.1 397.1, 13.5 398.0, 13.3 398.3 C 12.5 399.1, 11.0 406.2, 11.0 409.2 L 11 412 138.7 411.9 C 243.6 411.9, 268.9 411.7, 280.2 410.5 C 334.3 404.7, 384.5 383.6, 410.9 355.3 C 428.8 336.1, 437.1 316.1, 437.1 291.9 C 437.1 242.6, 398.6 214.9, 315.6 204.4 C 312.9 204.1, 310.9 203.6, 311.1 203.5 C 311.3 203.3, 316.9 202.4, 323.5 201.5 C 371.6 194.9, 422.0 174.1, 446.1 150.8 C 453.7 143.4, 463.3 130.1, 466.8 121.8 C 474.0 104.9, 473.5 82.7, 465.6 68.6 C 451.7 43.7, 424.5 29.2, 377 21.3 C 367.4 19.7, 354.8 19.5, 237.8 19.2 L 109.1 18.9 108.0 24.7 M 286.0 40.0 C 280.3 40.7, 278.0 41.5, 276.3 43.2 C 274.0 45.5, 270.9 55.1, 262.5 85.5 C 259.9 94.8, 253.3 118.2, 247.8 137.5 C 242.3 156.7, 236.2 178.0, 234.3 184.8 C 232.3 191.5, 231.0 197.4, 231.3 197.7 C 231.7 198.0, 239.9 197.8, 249.7 197.2 C 274.3 195.7, 286.9 191.8, 303.1 180.8 C 342.3 154.3, 360.8 96.6, 341.7 60.6 C 333.3 44.8, 311.9 36.9, 286.0 40.0 M 619 143.0 C 609.8 144.3, 501.6 156.3, 491 157.2 C 487.5 157.4, 487.4 157.6, 485.9 164 L 484.3 170.5 493.4 171.0 C 503.4 171.6, 506.3 172.7, 508.3 176.7 C 512.1 184.4, 511.9 185.8, 499.5 231.2 C 494.3 250.0, 487.6 274.7, 484.5 286 C 481.4 297.2, 476.9 313.4, 474.4 322 C 466.1 351.2, 464.1 365.5, 466.4 378.8 C 470.7 403.6, 488.3 418.8, 517.5 422.9 C 526.1 424.1, 547.9 422.7, 556.5 420.5 C 576.9 415.0, 602.2 398.5, 616.5 381.2 C 625.3 370.7, 636 353.9, 636 350.7 C 636 348.6, 635.1 347.4, 632.7 345.9 C 627.8 343.0, 625.9 343.5, 622 348.7 C 613.8 359.6, 600.2 372.6, 593.4 375.9 C 585.0 380.0, 579.0 379.8, 575.1 375.4 C 572.8 372.7, 572.7 372.1, 573.2 362.5 C 573.8 352.1, 576.1 343.1, 596.4 271 C 615.0 205.1, 632 144.1, 632 143.1 C 632 141.8, 627.4 141.8, 619 143.0 M 806.1 147.0 C 761.5 151.3, 720.4 171.2, 687.5 204.4 C 664.0 228.1, 648.7 256.7, 643.3 287.2 C 641.4 298.1, 641.1 320.5, 642.8 330.1 C 644.4 339.5, 648.5 353.2, 652.3 362.0 C 664.0 389.2, 690.9 410.1, 725.5 418.8 C 757.4 426.9, 795.1 422.9, 827.7 407.9 C 847.3 398.9, 862.1 387.9, 881.5 367.8 C 894.2 354.8, 901 346.2, 901 343.2 C 901 341.1, 896.9 337.5, 893.9 336.8 C 893.0 336.6, 887.9 340.5, 881.9 346.1 C 858.6 367.6, 838.5 378.3, 816.5 380.8 C 798.5 382.9, 780.9 378.2, 770.0 368.4 C 765.5 364.3, 756.9 352.1, 754.6 346.6 C 750.6 337.0, 747.2 315.5, 748.4 307.4 L 749.0 303.3 764.7 301.1 C 840.9 290.4, 897.2 259.5, 909.0 222 C 913.4 208.1, 912.5 195.9, 906.1 183.2 C 892.8 156.8, 853.1 142.5, 806.1 147.0 M 804 164.2 C 793.2 169.4, 786.1 179.9, 774.9 207.2 C 766.5 227.7, 752.4 273.6, 750.4 287.3 L 749.7 292.2 754.0 291.4 C 765.4 289.5, 782.7 281.0, 794.8 271.4 C 813.6 256.3, 827.5 232.9, 831.5 209.8 C 833.6 198.1, 833.1 180.4, 830.6 174.5 C 825.7 163.1, 814.9 159, 804 164.2 M 229.1 215.8 L 225.7 216.5 219.4 238 C 216.0 249.8, 209.9 270.5, 206.0 284 C 184.5 356.7, 181.7 367.2, 181.6 374.7 C 181.5 382.8, 183.1 385.9, 189.1 389.5 C 194.1 392.4, 219.9 392.2, 231.5 389.1 C 240.4 386.7, 253.6 380.7, 260.7 375.8 C 278.1 363.8, 295.9 338.1, 303.4 314.1 C 311.9 286.7, 310.6 256.5, 300.0 240.0 C 293.6 230.0, 280.6 221.0, 267.5 217.5 C 261.0 215.8, 234.9 214.6, 229.1 215.8"/></svg>
+        <span class="words"><svg class="w" viewBox="0 0 570 175" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 498 17.5 C 483.6 21.5, 476.2 32.0, 477.1 46.9 C 477.9 59.3, 483.2 65.8, 498 72.7 C 503.2 75.1, 510.5 78.5, 514.3 80.2 C 525.7 85.6, 529.9 91.9, 528.5 101.8 C 526.7 113.7, 508.0 120.1, 496.7 112.6 C 492.7 109.9, 488 100.9, 488 95.8 C 488 91.2, 487.3 90.7, 482.6 92.0 C 473.1 94.7, 472.6 108.7, 481.6 117.1 C 491.0 126.0, 514.0 127.6, 527.9 120.4 C 541.9 113.3, 548.0 96.3, 541.6 82.4 C 538.2 75.1, 532.8 71.1, 516.1 63.6 C 496.8 54.9, 492 50.1, 492 40.0 C 492 31.4, 501.0 24.4, 511.0 25.3 C 520.7 26.1, 525.4 30.2, 527.4 39.7 C 528.3 43.7, 529.1 44.2, 532.6 42.9 C 537.8 40.9, 540 38.1, 539.9 33.0 C 539.9 26.6, 537.3 22.7, 530.4 19.4 C 525.4 17.0, 523.3 16.5, 514.1 16.3 C 506.7 16.1, 501.8 16.4, 498 17.5 M 13 21 C 13 24.8, 13.1 25.0, 16.2 25.0 C 21.0 25.0, 24.3 27.1, 25.7 31.0 C 27.0 34.7, 27.2 99.2, 25.9 107.9 C 25.1 113.0, 23.3 114.6, 17.3 115.5 C 13.1 116.2, 13 116.3, 13 119.6 L 13 123.1 45.3 122.8 L 77.7 122.5 84.6 118.9 C 89.8 116.2, 92.2 114.3, 94.6 110.7 C 100.7 101.7, 101.3 89.1, 96.2 79.7 C 93.1 74.0, 91.9 72.8, 85.1 69.1 L 79.8 66.2 82.9 65.0 C 86.4 63.5, 92.6 57.0, 94.0 53.3 C 95.6 49.0, 95.1 37.9, 93.1 33.5 C 89.2 25.3, 81.0 20.0, 68.9 18.0 C 65.4 17.4, 51.3 17.0, 37.7 17.0 L 13 17 13 21 M 114 20.8 C 114 24.6, 114.0 24.7, 118.2 25.3 C 121.1 25.6, 123.2 26.7, 124.7 28.4 L 127 31.1 127 70.6 L 127 110.0 124.5 112.5 C 122.7 114.3, 121.0 115, 118.0 115 L 114 115 114 119 L 114 123 136 123 L 158 123 158 119 L 158 115 153.9 115 C 150.9 115, 149.2 114.3, 147.4 112.5 L 145 110.0 145 70.4 C 145 46.5, 145.3 30.1, 145.9 29.0 C 147.0 27.0, 151.9 25, 155.7 25 C 157.8 25, 158.0 24.6, 157.8 21.2 L 157.5 17.5 135.7 17.2 L 114 16.9 114 20.8 M 173.6 17.6 C 173.3 18.0, 173 24.3, 173 31.6 L 173 45 176.9 45 C 180.5 45, 181.0 44.6, 181.5 42.2 C 182.8 35.5, 184.1 32.0, 185.9 29.8 C 187.7 27.5, 188.2 27.4, 207.5 27.1 C 223.5 26.9, 227.0 27.1, 226.3 28.1 C 225.7 29.3, 189.1 84.8, 173.8 107.8 C 170.1 113.5, 169 116.2, 169 119.1 L 169 123 209 123 L 249 123 249 112.6 C 249 106.9, 249.2 100.8, 249.6 99.1 L 250.2 96 245.7 96 C 241.3 96, 241.2 96.0, 240.5 99.7 C 240.1 101.7, 238.9 105.1, 237.9 107.1 C 234.4 113.9, 233.7 114.0, 210.8 113.7 L 190.3 113.5 219.1 70 C 246.6 28.5, 247.9 26.2, 247.9 21.7 L 248 17 211.1 17 C 190.9 17, 174.0 17.3, 173.6 17.6 M 262 20.8 C 262 24.7, 262.0 24.7, 266.3 25.4 C 269.1 25.8, 271.5 27.0, 273.1 28.6 L 275.5 31.1 275.7 69.2 C 275.9 95.3, 275.7 108.2, 274.9 110.0 C 273.7 113.0, 271.1 114.5, 265.7 115.4 C 262.2 116.0, 262 116.3, 262 119.5 L 262 123 281 123 L 300 123 300 119.5 C 300 116.3, 299.7 116.0, 296.2 115.4 C 285.5 113.6, 285.9 115.1, 286.2 74.2 L 286.5 40.5 293.5 51 C 297.4 56.7, 309.9 75.3, 321.3 92.2 L 342.1 123 348.7 123 L 355.3 123 354.6 79.2 C 354.2 51.7, 354.3 34.2, 354.9 32.1 C 356.2 27.7, 358.3 26.2, 364.3 25.3 C 369.1 24.7, 369.1 24.7, 368.8 21.1 L 368.5 17.5 349.2 17.2 L 330 16.9 330 20.8 L 330 24.7 334.7 25.2 C 338.1 25.6, 340.0 26.5, 341.7 28.4 C 343.9 31.0, 344 31.3, 344.0 61.3 C 344.0 77.9, 344.3 92.5, 344.6 93.9 C 345.0 95.3, 344.9 96.0, 344.3 95.6 C 343.7 95.3, 331.4 77.5, 317.0 56.0 L 290.7 17 276.3 17 L 262 17 262 20.8 M 378 20.8 C 378 24.6, 378.0 24.7, 382.2 25.3 C 385.1 25.6, 387.2 26.7, 388.7 28.4 L 391 31.1 391 70.4 C 391 115.2, 391.2 113.7, 382.9 114.9 C 378.6 115.4, 378.4 115.6, 378.1 119.2 L 377.8 123 418.8 123 L 459.8 123 460.4 114.2 C 460.7 109.4, 461.1 103.3, 461.3 100.7 L 461.7 96 457.0 96 L 452.4 96 451.1 101.8 C 450.3 106.0, 449.1 108.4, 446.9 110.5 L 443.8 113.5 426.4 113.8 L 409 114.1 409 93.5 L 409 73.0 426.7 72.7 L 444.5 72.5 444.8 68.2 L 445.1 64 427.0 64 L 409 64 409 45.5 L 409 27 424.5 27 L 440.1 27 442.9 29.8 C 445.0 31.8, 446.1 34.4, 447.0 38.8 C 447.9 43.5, 448.6 44.9, 449.7 44.5 C 450.5 44.2, 452.2 44, 453.5 44 L 456 44 456 30.5 L 456 17 417 17 L 378 17 378 20.8 M 43.2 44.7 L 43.5 62.5 55.7 62.4 C 68.9 62.3, 70.8 61.7, 75.2 55.8 C 77.6 52.6, 78.6 43.4, 76.9 38.3 C 74.1 29.6, 68.8 27.0, 53.7 27.0 L 42.9 27 43.2 44.7 M 43 92.9 L 43 114 54.8 114 C 68.1 114, 72.0 113.0, 76.6 108.7 C 82.2 103.4, 83.6 89.4, 79.5 80.6 C 76.3 74.0, 72.4 72.5, 56.7 72.1 L 43 71.8 43 92.9"/></svg><svg class="w" viewBox="0 0 760 175" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 307.2 17.5 C 292.1 21.6, 281.8 31.7, 275.8 48.7 C 272.8 57.1, 272.1 76.1, 274.4 86.3 C 279.9 111.2, 296.6 125, 321.5 125 C 345.5 125, 363.0 111.4, 368.6 88.3 C 370.8 79.0, 370.8 60.6, 368.6 52 C 363.8 33.6, 352.7 21.7, 336.4 17.5 C 329.1 15.6, 314.3 15.6, 307.2 17.5 M 18 20.8 C 18 24.6, 18.1 24.7, 22.0 25.3 C 24.3 25.7, 27.1 27.1, 28.5 28.4 L 31 30.9 31 70.5 L 31 110.0 28.7 112.3 C 27.4 113.6, 24.5 114.9, 22.2 115.3 C 18.1 115.9, 18 116.1, 18 119.5 L 18 123 36.0 123 L 54.1 123 53.8 119.2 C 53.5 115.7, 53.2 115.4, 49.5 114.8 C 41.8 113.6, 41.9 114.6, 42.0 71.6 L 42.0 33.5 46.2 44 C 48.5 49.7, 56.3 69.8, 63.5 88.5 L 76.6 122.5 81.5 122.7 L 86.5 123.0 90.4 112.2 C 92.6 106.3, 100.1 86.2, 107.1 67.5 L 119.9 33.5 119.9 71.8 C 119.9 96.2, 119.6 110.8, 118.9 112.0 C 118.3 113.1, 116.0 114.4, 113.4 115.1 C 109.2 116.1, 109 116.4, 109 119.6 L 109 123 129.3 123 L 149.7 123 150.2 119.7 C 150.5 117.9, 150.6 116.3, 150.5 116.2 C 150.4 116.1, 148.1 115.5, 145.4 115.0 C 139.6 114.0, 137.3 111.6, 136.4 105.6 C 136.1 103.3, 135.9 85.6, 136.1 66.2 L 136.5 31.1 138.8 28.6 C 140.4 26.9, 142.8 25.8, 145.6 25.4 C 150.0 24.7, 150.1 24.7, 149.8 21.1 L 149.5 17.5 132.5 17.5 L 115.6 17.5 100.5 57.7 C 92.2 79.8, 85.2 97.9, 84.9 97.9 C 84.6 97.9, 80.4 87.7, 75.5 75.2 C 70.7 62.7, 63.5 44.5, 59.7 34.7 L 52.8 17 35.4 17 L 18 17 18 20.8 M 158 20.8 C 158 24.6, 158.0 24.7, 162.1 25.2 C 164.4 25.5, 167.2 26.7, 168.3 27.9 C 170.4 29.9, 170.5 31.1, 171 65.2 C 171.4 99.7, 171.5 100.6, 173.8 105.7 C 176.8 112.4, 184.2 119.1, 191.7 122.1 C 200.1 125.4, 220.9 125.4, 229.0 122.2 C 236.3 119.3, 242.4 114.0, 245.7 107.6 L 248.5 102.5 249 67 C 249.3 41.5, 249.8 30.8, 250.7 29.3 C 252.0 27.0, 256.7 25, 260.7 25 C 262.8 25, 263.0 24.6, 262.8 21.2 L 262.5 17.5 243.2 17.2 L 224 16.9 224 20.9 C 224 24.6, 224.2 25, 226.5 25 C 230.2 25, 235.6 27.5, 236.9 29.8 C 238.4 32.7, 238.3 93.5, 236.8 99.7 C 235.4 105.4, 229.9 111.0, 224.3 112.7 C 214.4 115.7, 200.3 113.5, 194.6 108.2 C 188.8 102.7, 188.5 101.3, 188.1 67.4 C 187.7 31.6, 188.1 28.6, 193.5 26.4 C 195.4 25.6, 198.3 25, 200.0 25 C 202.9 25, 203.1 24.8, 202.8 21.2 L 202.5 17.5 180.2 17.2 L 158 16.9 158 20.8 M 384 20.9 C 384 24.5, 384.2 25, 386.3 25 C 387.6 25, 390.1 25.5, 391.9 26.1 C 397.7 28.1, 398 29.7, 398 70.5 C 398 115.0, 398.3 113.6, 387.7 115.4 C 384.2 116.0, 384 116.3, 384 119.4 C 384 122.5, 384.3 122.8, 387.7 123.4 C 392.0 124.2, 465.9 123.8, 466.5 122.9 C 466.6 122.6, 467.1 115.3, 467.5 106.7 L 468.2 91 463.7 91 C 458.7 91, 459.0 90.4, 457.3 100.5 C 456.4 106.2, 453.5 111.4, 450.5 112.8 C 448.8 113.5, 442.0 114, 431.4 114 L 415 114 415 72.5 L 415 31.1 417.2 28.4 C 418.9 26.5, 420.8 25.6, 424.3 25.2 L 429.1 24.7 428.8 21.1 L 428.5 17.5 406.2 17.2 L 384 16.9 384 20.9 M 520.1 19.2 C 519.6 20.4, 515.5 31.4, 511.0 43.5 C 496.5 82.3, 484.9 110.6, 482.6 112.7 C 481.4 113.8, 478.7 115.0, 476.6 115.4 C 473.0 116.0, 472.8 116.2, 473.1 119.8 L 473.5 123.5 492.5 123.5 L 511.5 123.5 511.8 119.8 L 512.1 116.2 507.0 115.5 C 504.2 115.1, 501.2 114.0, 500.3 113.2 C 498.2 111.1, 499.0 105.4, 502.7 95.7 L 505.5 88.5 524.6 88.2 L 543.7 87.9 546.9 96.7 C 552.6 112.2, 552.2 114.5, 543.9 115.1 L 539.5 115.5 539.5 119.5 L 539.5 123.5 560.7 123.7 L 582 124.0 582 120.1 C 582 116.4, 581.8 116.3, 577.2 114.9 C 571.1 113.0, 571.5 113.9, 550.9 59.7 L 534.7 17 527.8 17 C 521.6 17, 520.8 17.2, 520.1 19.2 M 587 20.8 L 587 24.7 591.7 25.2 C 595.1 25.6, 597.0 26.5, 598.7 28.4 L 601 31.1 601 80.6 C 601 114.7, 600.6 131.5, 599.8 134.7 C 598.0 141.6, 592.0 147.4, 584.7 149.0 L 579 150.3 579 154.8 L 579 159.2 586.2 158.6 C 605.6 157.0, 614.8 148.1, 617.0 128.6 C 617.5 124.1, 617.9 100.3, 617.9 75.8 L 618 31.1 620.2 28.4 C 621.7 26.7, 623.8 25.6, 626.7 25.3 C 630.9 24.7, 631 24.6, 631 20.8 L 631 17 609 17 L 587 17 587 20.8 M 680.3 18.7 C 679.9 19.7, 677.6 25.6, 675.2 32 C 672.7 38.3, 668.6 49.5, 665.9 57 C 658.0 78.8, 645.3 109.9, 643.4 112.0 C 642.5 113.1, 639.6 114.5, 637.1 115.2 C 632.9 116.4, 632.4 116.8, 632.1 119.7 L 631.8 122.9 651.4 123.2 L 671.0 123.5 670.7 119.5 C 670.5 115.5, 670.4 115.4, 665.6 114.9 C 663.0 114.6, 660.4 113.7, 659.8 112.9 C 658.4 110.8, 659.5 104.0, 662.7 95.7 L 665.5 88.5 684.6 88.2 L 703.7 87.9 707.3 98.0 C 712.6 112.7, 712.3 114.1, 703.7 115.4 C 699.1 116.1, 699 116.2, 699 119.5 C 699 122.7, 699.2 123.0, 702.2 123.0 C 704.0 123.0, 708.1 123.3, 711.4 123.6 C 714.6 123.9, 722.9 123.9, 729.6 123.5 L 742 122.7 742 119.5 C 742 116.5, 741.6 116.2, 737.2 114.9 C 733.3 113.7, 732.1 112.7, 730.3 109.5 C 729.1 107.3, 720.6 85.5, 711.4 61.2 L 694.5 17 687.7 17 C 682.1 17, 680.8 17.3, 680.3 18.7 M 312.9 26.9 C 298.5 31.3, 292.0 44.8, 292.0 70.5 C 292.0 100.9, 301.3 114.4, 322.5 114.4 C 340.5 114.5, 348.5 105.0, 351.0 80.5 C 353.8 53.9, 347.3 34.8, 333.5 28.3 C 328.3 25.9, 318.4 25.2, 312.9 26.9 M 523.0 39.2 C 521.9 42.8, 511.6 71.9, 509.4 77.2 C 508.8 78.8, 509.9 79, 524.3 79 C 533.0 79, 540 78.5, 540 78.0 C 540 77.5, 536.8 68.2, 533.0 57.3 C 529.1 46.4, 526.0 36.9, 526.0 36.2 C 525.9 33.4, 524.2 35.2, 523.0 39.2 M 683.5 37.7 C 683.0 39.8, 672.7 68.6, 669.2 77.7 C 668.8 78.7, 672.3 79, 684.3 79 C 693.3 79, 700 78.6, 700 78.0 C 700 77.5, 696.8 68.3, 693 57.7 C 689.1 47.0, 686 37.7, 686 37.2 C 686 34.7, 684.1 35.1, 683.5 37.7"/></svg></span>
+      </a>
+      <nav id="nav">
+        <a href="#services" data-i18n="navServices">Xizmatlar</a>
+        <a href="#solutions" data-i18n="navSolutions">Yechimlar</a>
+        <a href="#process" data-i18n="navProcess">Jarayon</a>
+        <a href="#faq" data-i18n="navFaq">Savollar</a>
+        <a href="#contact" data-i18n="navContact">Bog‘lanish</a>
+      </nav>
+      <div class="actions">
+        <div class="lang" id="lang">
+          <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-label="Til / Язык / Language"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg><span id="langLabel">UZ</span></button>
+          <div class="lang-menu">
+            <button type="button" data-lang="uz" class="active">O‘zbekcha</button>
+            <button type="button" data-lang="ru">Русский</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-navy header-cta" data-i18n="msCtaBtn">Ariza qoldirish</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M216,64V192H40V64Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 data-i18n="heroTitle">Biznesingizni tizimli boshqaring</h1>
+          <p data-i18n="heroDesc">Moliya va audit, Odoo, ERP, CRM hamda MoySklad: firmalar, korxonalar va savdo obyektlari uchun hisobni tartibga solamiz va jarayonlarni avtomatlashtiramiz.</p>
+          <div class="btns">
+            <a href="#contact" class="btn btn-amber" data-i18n="heroCta1">Bepul dastlabki tahlil olish</a>
+            <a href="https://t.me/FayzullohU" target="_blank" rel="noopener" class="btn btn-ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="writeTg">Telegramda yozish</span></a>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head">
+            <strong data-i18n="sheetTitle">Biznes ko‘rigi</strong>
+            <span data-i18n="sheetNote">Namuna, raqamlar shartli</span>
+          </div>
+          <div class="row"><span data-i18n="r1">Oylik savdo</span><b data-i18n="v1">248 mln so‘m</b><span class="st ok" data-i18n="stOk">Yaxshi</span></div>
+          <div class="row"><span data-i18n="r2">Sof foyda</span><b data-i18n="v2">31 mln so‘m</b><span class="st ok" data-i18n="stOk">Yaxshi</span></div>
+          <div class="row"><span data-i18n="r3">Ombordagi tafovut</span><b data-i18n="v3">4,8 mln so‘m</b><span class="st check" data-i18n="stCheck">Tekshirish</span></div>
+          <div class="row"><span data-i18n="r4">Muddati o‘tgan qarz</span><b data-i18n="v4">17,2 mln so‘m</b><span class="st treat" data-i18n="stTreat">Muolaja kerak</span></div>
+          <div class="week">
+            <span data-i18n="weekSales">Haftalik savdo</span>
+            <div class="bars" aria-hidden="true"><i style="height:46%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:66%"></i><i style="height:88%"></i><i style="height:100%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="why">
+      <div class="container">
+        <h2 data-i18n="heroCardTitle">Nima uchun BieM?</h2>
+        <ul>
+          <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" opacity="0.2"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span data-i18n="heroPoint1">Moliya, audit va IT avtomatlashtirish bitta jamoa qo‘lida</span></li>
+          <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M185,127,127,185a24,24,0,0,1-33.94,0L71,162.91A24,24,0,0,1,71,129L129,71a24,24,0,0,1,33.94,0L185,93.09A24,24,0,0,1,185,127Z" opacity="0.2"/><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32.06,32.06,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94h0L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22a16,16,0,0,1,0,22.63ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg><span data-i18n="heroPoint2">Odoo, ERP, CRM va MoySklad’ni biznes modelingizga moslab sozlash</span></li>
+          <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M80,144v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V128H64A16,16,0,0,1,80,144Zm112-16a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16h32V128Z" opacity="0.2"/><path d="M201.89,54.66A104.08,104.08,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z"/></svg><span data-i18n="heroPoint3">Xodimlarni o‘qitish va keyingi texnik qo‘llab-quvvatlash</span></li>
+          <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M208,40V208H152V40Z" opacity="0.2"/><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg><span data-i18n="heroPoint4">Shaffof hisobotlar: savdo, qoldiq, foyda va qarzlar nazoratda</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="problems">
+      <div class="container">
+        <div class="head">
+          <h2 data-i18n="probTitle">Ko‘p bizneslarda uchraydigan muammolar</h2>
+          <p data-i18n="probSub">Agar quyidagi holatlardan birortasi sizga tanish bo‘lsa, tizimlashtirish vaqti kelgan.</p>
+        </div>
+        <div class="probs">
+          <div class="prob"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M240,132c0,19.88-35.82,36-80,36-19.6,0-37.56-3.17-51.47-8.44h0C146.76,156.85,176,142,176,124V96.72h0C212.52,100.06,240,114.58,240,132ZM176,84c0-19.88-35.82-36-80-36S16,64.12,16,84s35.82,36,80,36S176,103.88,176,84Z" opacity="0.2"/><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg><div><h3 data-i18n="prob1T">Pul aylanmasi noaniq</h3><p data-i18n="prob1D">Omborda tovar bor, lekin aylanma pul va sof foyda qancha ekani aniq ko‘rinmaydi.</p></div></div>
+          <div class="prob"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M128,129.09V232a8,8,0,0,1-3.84-1l-88-48.18a8,8,0,0,1-4.16-7V80.18a8,8,0,0,1,.7-3.25Z" opacity="0.2"/><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><div><h3 data-i18n="prob2T">Reviziyada kamomad</h3><p data-i18n="prob2D">Ombor qoldiqlari haqiqatga to‘g‘ri kelmaydi, sababsiz tafovutlar chiqadi.</p></div></div>
+          <div class="prob"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M232,136.66A104.12,104.12,0,1,1,119.34,24,8,8,0,0,1,120.66,40,88.12,88.12,0,1,0,216,135.34,8,8,0,0,1,232,136.66ZM120,72v56a8,8,0,0,0,8,8h56a8,8,0,0,0,0-16H136V72a8,8,0,0,0-16,0Zm40-24a12,12,0,1,0-12-12A12,12,0,0,0,160,48Zm36,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72Zm24,36a12,12,0,1,0-12-12A12,12,0,0,0,220,108Z"/></svg><div><h3 data-i18n="prob3T">Hisobotlar kechikadi</h3><p data-i18n="prob3D">Foyda va zarar (P&amp;L) qo‘lda, daftar yoki Excel’da kech hisoblanadi.</p></div></div>
+          <div class="prob"><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg><div><h3 data-i18n="prob4T">Qarzlar nazoratdan chiqqan</h3><p data-i18n="prob4D">Mijozlar va yetkazib beruvchilar qarzdorligi o‘z vaqtida eslatilmaydi.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="alt">
+      <div class="container">
+        <div class="head">
+          <h2 data-i18n="servTitle">Asosiy xizmatlarimiz</h2>
+          <p data-i18n="servSub">Biznesingiz hajmi va sohasiga mos kompleks moliyaviy hamda texnik yechimlar.</p>
+        </div>
+        <div class="serv">
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2"/><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg><h3 data-i18n="s1T">Moliyaviy xizmatlar</h3><p data-i18n="s1D">Cash Flow, P&amp;L, xarajatlar nazorati va moliyaviy rejalashtirishni yo‘lga qo‘yish.</p></article>
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2"/><path d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><h3 data-i18n="s2T">Biznes va moliya auditi</h3><p data-i18n="s2D">Hisob-kitob, ombor qoldiqlari va ichki jarayonlardagi yo‘qotish nuqtalarini aniqlash.</p></article>
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M230.1,108.76,198.25,90.62c-.64-1.16-1.31-2.29-2-3.41l-.12-36A104.61,104.61,0,0,0,162,32L130,49.89c-1.34,0-2.69,0-4,0L94,32A104.58,104.58,0,0,0,59.89,51.25l-.16,36c-.7,1.12-1.37,2.26-2,3.41l-31.84,18.1a99.15,99.15,0,0,0,0,38.46l31.85,18.14c.64,1.16,1.31,2.29,2,3.41l.12,36A104.61,104.61,0,0,0,94,224l32-17.87c1.34,0,2.69,0,4,0L162,224a104.58,104.58,0,0,0,34.08-19.25l.16-36c.7-1.12,1.37-2.26,2-3.41l31.84-18.1A99.15,99.15,0,0,0,230.1,108.76ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.1,8.1,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8,8,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></svg><h3 data-i18n="s3T">Biznesni avtomatlashtirish</h3><p data-i18n="s3D">Savdo, ombor, kassa, hisobot va xabarnomalarni bitta qulay tizimga birlashtirish.</p></article>
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M216,136v80H40V88l64,48V88l64,48Z" opacity="0.2"/><path d="M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z"/></svg><h3 data-i18n="s4T">Odoo va ERP joriy etish</h3><p data-i18n="s4D">Resurslar, ishlab chiqarish, xarid, ombor va moliyani real vaqtda boshqarish.</p></article>
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" opacity="0.2"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><h3 data-i18n="s5T">CRM tizimlarini o‘rnatish</h3><p data-i18n="s5D">Mijozlar bazasi, bitimlar voronkasi, sotuv bo‘limi samaradorligi va qayta xaridlar.</p></article>
+          <article><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M216,113.07v53.22a8,8,0,0,1-2,5.31c-11.3,12.59-38.9,36.4-86,36.4s-74.68-23.81-86-36.4a8,8,0,0,1-2-5.31V113.07L128,160Z" opacity="0.2"/><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg><h3 data-i18n="s6T">Moslashtirish va o‘qitish</h3><p data-i18n="s6D">Tizimni biznesingizga moslash, xodimlarni o‘qitish va doimiy qo‘llab-quvvatlash.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms" id="moysklad">
+      <div class="container ms-grid">
+        <div>
+          <h2 data-i18n="msTitle">MoySklad — savdo, ombor va hisobotlarni avtomatlashtirish</h2>
+          <p data-i18n="msDesc">Chakana va ulgurji savdo, ombor qoldiqlari, kirim-chiqim, kontragentlar qarzdorligi va kassa harakatini bitta tizimda yuritamiz hamda qo‘shimcha integratsiyalar qilamiz.</p>
+          <ul class="ticks">
+            <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span data-i18n="ms1">Ombordagi qoldiqlar, reviziya, tannarx va harakat nazorati</span></li>
+            <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span data-i18n="ms2">Chakana (kassa) va ulgurji sotuvlar, qaytarimlar hamda buyurtmalar hisobi</span></li>
+            <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span data-i18n="ms3">Mijozlar va yetkazib beruvchilar bo‘yicha qarzlar nazorati</span></li>
+            <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span data-i18n="ms4">Telegram-bot orqali kunlik savdo, qoldiq va qarzdorlik hisobotlari (Excel eksport bilan)</span></li>
+            <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span data-i18n="ms5">Avtomatik eslatma va xabarnomalar (SMS/Telegram), CRM/ERP/Odoo bilan bog‘lash</span></li>
+          </ul>
+        </div>
+        <div class="ms-cta">
+          <h3 data-i18n="msCtaTitle">Bepul diagnostika</h3>
+          <p data-i18n="msCtaDesc">MoySklad yoki Odoo’ni biznesingizga qanday moslash mumkinligini bepul dastlabki tahlilda ko‘rib chiqamiz.</p>
+          <a href="#contact" class="btn btn-amber" data-i18n="msCtaBtn">Ariza qoldirish</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="container">
+        <div class="head">
+          <h2 data-i18n="caseTitle">Qanday vazifalarni hal qilamiz</h2>
+          <p data-i18n="caseSub">Ko‘p uchraydigan uchta vaziyat va ularda nima qilishimiz.</p>
+        </div>
+        <div class="sol">
+          <div class="sol-row sol-labels"><span data-i18n="lblProb">Vaziyat</span><span data-i18n="lblSol">Nima qilamiz</span><span data-i18n="lblRes">Sizda nima bo‘ladi</span></div>
+          <div class="sol-row">
+            <h3><span data-i18n="c1P">Savdo va qarzlar kech ko‘rinadi</span><small data-i18n="c1Tag">Ulgurji va chakana savdo</small></h3>
+            <p><span data-i18n="lblSol">Nima qilamiz</span><em data-i18n="c1S">MoySklad’da savdo, qoldiq va qarzlar hisobini yo‘lga qo‘yib, Telegram-bot hisobotlarini ulaymiz.</em></p>
+            <p><span data-i18n="lblRes">Sizda nima bo‘ladi</span><em data-i18n="c1R">Kunlik savdo, qoldiq va qarzlar hisoboti telefoningizda.</em></p>
+          </div>
+          <div class="sol-row">
+            <h3><span data-i18n="c2P">Reviziya va xarajatlar shaffof emas</span><small data-i18n="c2Tag">Bir nechta savdo nuqtasi</small></h3>
+            <p><span data-i18n="lblSol">Nima qilamiz</span><em data-i18n="c2S">Moliya auditi o‘tkazib, nazorat qoidalarini joriy etamiz.</em></p>
+            <p><span data-i18n="lblRes">Sizda nima bo‘ladi</span><em data-i18n="c2R">Yo‘qotish qayerda yuz berayotgani va kim javobgar ekani ko‘rsatilgan reja.</em></p>
+          </div>
+          <div class="sol-row">
+            <h3><span data-i18n="c3P">Mijoz arizalari yo‘qolib ketadi</span><small data-i18n="c3Tag">Sotuv va xizmat ko‘rsatish</small></h3>
+            <p><span data-i18n="lblSol">Nima qilamiz</span><em data-i18n="c3S">CRM va avtomatik eslatmalar tizimini sozlaymiz.</em></p>
+            <p><span data-i18n="lblRes">Sizda nima bo‘ladi</span><em data-i18n="c3R">Har bir ariza kimda va qaysi bosqichda ekani ko‘rinib turadi.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="alt">
+      <div class="container">
+        <div class="head">
+          <h2 data-i18n="procTitle">Ishlash jarayonimiz</h2>
+          <p data-i18n="procSub">Aniq reja va bosqichma-bosqich joriy etish.</p>
+        </div>
+        <ol class="steps">
+          <li><h3 data-i18n="p1T">Bepul tahlil</h3><p data-i18n="p1D">Hozirgi holat, muammolar va ehtiyojlarni qisqa diagnostika qilamiz.</p></li>
+          <li><h3 data-i18n="p2T">Reja va taklif</h3><p data-i18n="p2D">Bosqichlar, muddat va narx bo‘yicha aniq tijorat taklifi beramiz.</p></li>
+          <li><h3 data-i18n="p3T">O‘rnatish va integratsiya</h3><p data-i18n="p3D">Odoo, ERP, CRM yoki MoySklad’ni sozlab, kerakli bot va servislarga ulaymiz.</p></li>
+          <li><h3 data-i18n="p4T">O‘qitish va yordam</h3><p data-i18n="p4D">Xodimlarni o‘qitamiz va kelishilgan tartibda texnik qo‘llab-quvvatlaymiz.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="container">
+        <div class="head"><h2 data-i18n="whoTitle">Kimlar bilan ishlaymiz?</h2></div>
+        <div class="who">
+          <div><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,96v16a32,32,0,0,1-64,0V96H96v16a32,32,0,0,1-64,0V96L46.34,45.8A8,8,0,0,1,54,40H202a8,8,0,0,1,7.69,5.8Z" opacity="0.2"/><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM54,48H202l11.42,40H42.61Zm98,56v8a24,24,0,0,1-48,0v-8ZM51.06,132.2A24,24,0,0,1,40,112v-8H88v8a24,24,0,0,1-35.12,21.26A7.88,7.88,0,0,0,51.06,132.2ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm16-96a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></svg><h3 data-i18n="w1T">Savdo obyektlari va do‘konlar</h3><p data-i18n="w1D">Chakana va ulgurji savdo, do‘konlar tarmog‘i, ombor va kassa nazorati.</p></div>
+          <div><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z" opacity="0.2"/><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg><h3 data-i18n="w2T">Firmalar va korxonalar</h3><p data-i18n="w2D">Ishlab chiqarish, xarid, moliya auditi va Odoo/ERP tizimlashtirish.</p></div>
+          <div><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M80,144v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V128H64A16,16,0,0,1,80,144Zm112-16a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16h32V128Z" opacity="0.2"/><path d="M201.89,54.66A104.08,104.08,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z"/></svg><h3 data-i18n="w3T">Xizmat ko‘rsatish bizneslari</h3><p data-i18n="w3D">CRM orqali mijozlar bazasi, arizalar va sotuv bo‘limi boshqaruvi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="head"><h2 data-i18n="faqTitle">Tez-tez so‘raladigan savollar</h2></div>
+        <div class="faq">
+          <details open><summary data-i18n="f1Q">Narxi qanday belgilanadi?</summary><p data-i18n="f1A">Hajm, foydalanuvchilar soni va kerakli integratsiyalarga qarab dastlabki tahlildan so‘ng belgilanadi.</p></details>
+          <details><summary data-i18n="f2Q">Qancha vaqtda yo‘lga qo‘yiladi?</summary><p data-i18n="f2A">Vazifaga qarab bir necha kundan bir necha oygacha.</p></details>
+          <details><summary data-i18n="f3Q">Boshqa viloyatlarda ham ishlaysizmi?</summary><p data-i18n="f3A">Ha, masofadan va zaruratga qarab joyiga chiqib ishlaymiz.</p></details>
+          <details><summary data-i18n="f4Q">Keyinchalik texnik yordam bormi?</summary><p data-i18n="f4A">Ha, kelishilgan tartibda doimiy texnik qo‘llab-quvvatlash taqdim etamiz.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="head">
+          <h2 data-i18n="contTitle">Bog‘lanish va bepul dastlabki tahlil</h2>
+          <p data-i18n="contSub">Savolingiz yoki vazifangizni qoldiring, tez orada siz bilan bog‘lanamiz.</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <ul class="list">
+              <li><span class="badge-tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><div><small data-i18n="writeTg">Telegramda yozish</small><a href="https://t.me/FayzullohU" target="_blank" rel="noopener">@FayzullohU</a></div></li>
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M223.94,174.08A48.33,48.33,0,0,1,176,216,136,136,0,0,1,40,80,48.33,48.33,0,0,1,81.92,32.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L89.32,117a7.93,7.93,0,0,0-.54,7.81c8.27,16.93,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,223.94,174.08Z" opacity="0.2"/><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg><div><small data-i18n="lblPhones">Telefonlar</small><a href="tel:+998944223332">+998 94 422 33 32</a><a href="tel:+998903258666">+998 90 325 86 66</a></div></li>
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M224,56l-96,88L32,56Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><div><small data-i18n="lblEmail">Email</small><a href="mailto:amincrmglobal@gmail.com">amincrmglobal@gmail.com</a></div></li>
+              <li><svg class="ico" aria-hidden="true" viewBox="0 0 256 256"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" opacity="0.2"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><div><small data-i18n="lblAddress">Manzil</small><strong data-i18n="addressVal">Qashqadaryo viloyati, Koson tumani</strong></div></li>
+            </ul>
+            <div class="social">
+              <a href="https://t.me/BiznesMuolaja" target="_blank" rel="noopener"><span class="badge-tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span data-i18n="channel">Telegram kanal</span></a>
+              <a href="https://instagram.com/biznes_muolaja_biem" target="_blank" rel="noopener"><span class="badge-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span>Instagram</span></a>
+            </div>
+          </div>
+
+          <form id="form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- MUHIM: fayz.gadoyev@gmail.com uchun olingan Web3Forms kalitini value="" ichiga yozing -->
+            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="Yangi ariza — biznesmuolaja.uz">
+            <input type="hidden" name="from_name" value="BieM sayti">
+            <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+            <div>
+              <label for="name" data-i18n="formName">Ismingiz</label>
+              <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" data-i18n-placeholder="phName" placeholder="Masalan, Jasur">
+            </div>
+            <div>
+              <label for="phone" data-i18n="formPhone">Telefon raqamingiz</label>
+              <input type="tel" id="phone" name="phone" required maxlength="25" autocomplete="tel" pattern="[0-9+\(\) \-]{7,25}" placeholder="+998 90 123 45 67">
+            </div>
+            <div>
+              <label for="message" data-i18n="formMsg">Biznes yo‘nalishi / savolingiz</label>
+              <textarea id="message" name="message" required maxlength="1500" data-i18n-placeholder="phMsg" placeholder="Qaysi xizmat qiziqtiryapti: MoySklad, Odoo, ERP, CRM, moliya yoki audit?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-navy" id="submitBtn" data-i18n="formBtn">Ariza yuborish</button>
+            <div class="status" id="status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <svg class="full" viewBox="0 0 1530 675" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 584.5 11.4 C 540.6 19.8, 519.1 66.2, 544.0 98.5 C 556.1 114.2, 580.1 121.9, 602.7 117.4 C 615.6 114.9, 626.0 109.1, 636.0 99.1 C 649.3 85.6, 653.5 75.1, 652.8 57.1 C 652.4 48.5, 652.0 46.6, 648.7 40 C 640.1 22.1, 623.1 11.7, 600.7 10.5 C 595.0 10.2, 588.8 10.5, 584.5 11.4 M 958.6 19.2 C 958.3 20.4, 957.8 23.7, 957.4 26.5 L 956.7 31.6 964.6 32.3 C 985.5 33.9, 1001.5 42.6, 1007.0 55.2 C 1010.1 62.2, 1010.1 73.6, 1007.0 88.5 C 1001.6 115.0, 983.1 194.4, 956.4 306 C 946.2 348.3, 944.1 354.3, 935.5 366.5 C 924.7 381.6, 908.3 392.2, 890 396.0 C 884.7 397.0, 879.2 397.9, 877.7 397.9 C 875.2 397.9, 875 398.3, 875 401.8 C 875 404.0, 874.7 407.1, 874.3 408.8 L 873.7 412 951.2 412 C 1015.2 412, 1028.8 411.7, 1029.3 410.6 C 1029.5 409.9, 1030.1 406.8, 1030.5 403.7 L 1031.2 398.1 1026.3 397.5 C 1010.7 395.7, 1002.1 392.9, 993.9 387.2 C 978.9 376.7, 974.3 360.2, 979.7 336.5 C 980.9 331.5, 987.9 300.2, 995.3 267 C 1002.8 233.7, 1012.0 192.3, 1016.0 175 C 1019.9 157.6, 1024.8 135.5, 1026.8 125.7 C 1028.8 115.9, 1030.7 108, 1031.0 108 C 1031.3 108, 1034.2 118.0, 1037.3 130.2 C 1062.6 227.9, 1094.3 348.5, 1108.1 399.7 L 1111.5 411.9 1118.0 411.9 L 1124.6 412 1150.1 372.2 C 1164.2 350.3, 1183.3 320.8, 1192.6 306.5 C 1202.0 292.2, 1216.9 269.2, 1225.8 255.5 C 1234.8 241.7, 1247.8 222.1, 1254.8 211.8 C 1261.7 201.6, 1271.5 186.3, 1276.3 177.8 C 1288.5 156.8, 1320.4 104.1, 1320.7 104.4 C 1321.2 104.9, 1308.4 169.6, 1300.8 204.9 C 1297.0 222.8, 1289.2 260.1, 1283.4 287.9 C 1270.9 348.8, 1270.0 352.1, 1264.7 363 C 1255.9 381.0, 1240.9 391.7, 1218.2 396.1 C 1205.8 398.5, 1207.0 397.5, 1205.4 407.7 L 1204.8 412 1328.7 412 L 1452.6 412 1453.8 405.3 C 1454.5 401.7, 1454.9 398.6, 1454.7 398.5 C 1454.6 398.3, 1449.2 397.5, 1442.8 396.6 C 1424.0 394.1, 1412.5 389.2, 1405.9 380.9 C 1396.8 369.4, 1396.2 359.0, 1402.8 329 C 1417.2 262.6, 1432.9 189.0, 1445.0 130 C 1457.8 67.7, 1459.9 61.3, 1472.3 49.0 C 1481.0 40.3, 1496.9 33.0, 1507.4 32.9 C 1512.2 32.9, 1513.1 31.7, 1513.9 24.6 L 1514.6 18 1425.9 18 L 1337.2 18 1328.4 34.7 C 1303.8 81.5, 1274.1 134.4, 1252.7 169.5 C 1245.8 180.9, 1209.2 236.7, 1198.6 252.2 C 1194.2 258.7, 1190.2 263.6, 1189.8 263.2 C 1189.4 262.8, 1185.5 248.1, 1181.2 230.5 C 1159.5 143.2, 1128.8 21.2, 1128.0 19.2 L 1127.0 17 1043.1 17 L 959.2 17 958.6 19.2 M 108.0 24.7 C 107.3 27.8, 106.7 31.1, 106.6 31.9 C 106.5 33.1, 108.1 33.6, 113.5 34.1 C 130.3 35.6, 141.4 41.5, 145.4 51.2 C 148.0 57.3, 147.4 69.6, 143.9 84.0 C 139.8 100.7, 123.9 156.6, 102.9 228 C 93.4 260.1, 81.7 300.2, 76.8 317 C 66.6 352.2, 65.1 356.6, 59.6 367.4 C 51.6 383.0, 38.8 392.6, 21.1 396.3 C 17.1 397.1, 13.5 398.0, 13.3 398.3 C 12.5 399.1, 11.0 406.2, 11.0 409.2 L 11 412 138.7 411.9 C 243.6 411.9, 268.9 411.7, 280.2 410.5 C 334.3 404.7, 384.5 383.6, 410.9 355.3 C 428.8 336.1, 437.1 316.1, 437.1 291.9 C 437.1 242.6, 398.6 214.9, 315.6 204.4 C 312.9 204.1, 310.9 203.6, 311.1 203.5 C 311.3 203.3, 316.9 202.4, 323.5 201.5 C 371.6 194.9, 422.0 174.1, 446.1 150.8 C 453.7 143.4, 463.3 130.1, 466.8 121.8 C 474.0 104.9, 473.5 82.7, 465.6 68.6 C 451.7 43.7, 424.5 29.2, 377 21.3 C 367.4 19.7, 354.8 19.5, 237.8 19.2 L 109.1 18.9 108.0 24.7 M 286.0 40.0 C 280.3 40.7, 278.0 41.5, 276.3 43.2 C 274.0 45.5, 270.9 55.1, 262.5 85.5 C 259.9 94.8, 253.3 118.2, 247.8 137.5 C 242.3 156.7, 236.2 178.0, 234.3 184.8 C 232.3 191.5, 231.0 197.4, 231.3 197.7 C 231.7 198.0, 239.9 197.8, 249.7 197.2 C 274.3 195.7, 286.9 191.8, 303.1 180.8 C 342.3 154.3, 360.8 96.6, 341.7 60.6 C 333.3 44.8, 311.9 36.9, 286.0 40.0 M 619 143.0 C 609.8 144.3, 501.6 156.3, 491 157.2 C 487.5 157.4, 487.4 157.6, 485.9 164 L 484.3 170.5 493.4 171.0 C 503.4 171.6, 506.3 172.7, 508.3 176.7 C 512.1 184.4, 511.9 185.8, 499.5 231.2 C 494.3 250.0, 487.6 274.7, 484.5 286 C 481.4 297.2, 476.9 313.4, 474.4 322 C 466.1 351.2, 464.1 365.5, 466.4 378.8 C 470.7 403.6, 488.3 418.8, 517.5 422.9 C 526.1 424.1, 547.9 422.7, 556.5 420.5 C 576.9 415.0, 602.2 398.5, 616.5 381.2 C 625.3 370.7, 636 353.9, 636 350.7 C 636 348.6, 635.1 347.4, 632.7 345.9 C 627.8 343.0, 625.9 343.5, 622 348.7 C 613.8 359.6, 600.2 372.6, 593.4 375.9 C 585.0 380.0, 579.0 379.8, 575.1 375.4 C 572.8 372.7, 572.7 372.1, 573.2 362.5 C 573.8 352.1, 576.1 343.1, 596.4 271 C 615.0 205.1, 632 144.1, 632 143.1 C 632 141.8, 627.4 141.8, 619 143.0 M 806.1 147.0 C 761.5 151.3, 720.4 171.2, 687.5 204.4 C 664.0 228.1, 648.7 256.7, 643.3 287.2 C 641.4 298.1, 641.1 320.5, 642.8 330.1 C 644.4 339.5, 648.5 353.2, 652.3 362.0 C 664.0 389.2, 690.9 410.1, 725.5 418.8 C 757.4 426.9, 795.1 422.9, 827.7 407.9 C 847.3 398.9, 862.1 387.9, 881.5 367.8 C 894.2 354.8, 901 346.2, 901 343.2 C 901 341.1, 896.9 337.5, 893.9 336.8 C 893.0 336.6, 887.9 340.5, 881.9 346.1 C 858.6 367.6, 838.5 378.3, 816.5 380.8 C 798.5 382.9, 780.9 378.2, 770.0 368.4 C 765.5 364.3, 756.9 352.1, 754.6 346.6 C 750.6 337.0, 747.2 315.5, 748.4 307.4 L 749.0 303.3 764.7 301.1 C 840.9 290.4, 897.2 259.5, 909.0 222 C 913.4 208.1, 912.5 195.9, 906.1 183.2 C 892.8 156.8, 853.1 142.5, 806.1 147.0 M 804 164.2 C 793.2 169.4, 786.1 179.9, 774.9 207.2 C 766.5 227.7, 752.4 273.6, 750.4 287.3 L 749.7 292.2 754.0 291.4 C 765.4 289.5, 782.7 281.0, 794.8 271.4 C 813.6 256.3, 827.5 232.9, 831.5 209.8 C 833.6 198.1, 833.1 180.4, 830.6 174.5 C 825.7 163.1, 814.9 159, 804 164.2 M 229.1 215.8 L 225.7 216.5 219.4 238 C 216.0 249.8, 209.9 270.5, 206.0 284 C 184.5 356.7, 181.7 367.2, 181.6 374.7 C 181.5 382.8, 183.1 385.9, 189.1 389.5 C 194.1 392.4, 219.9 392.2, 231.5 389.1 C 240.4 386.7, 253.6 380.7, 260.7 375.8 C 278.1 363.8, 295.9 338.1, 303.4 314.1 C 311.9 286.7, 310.6 256.5, 300.0 240.0 C 293.6 230.0, 280.6 221.0, 267.5 217.5 C 261.0 215.8, 234.9 214.6, 229.1 215.8 M 598 517.5 C 583.6 521.5, 576.2 532.0, 577.1 546.9 C 577.9 559.3, 583.2 565.8, 598 572.7 C 603.2 575.1, 610.5 578.5, 614.3 580.2 C 625.7 585.6, 629.9 591.9, 628.5 601.8 C 626.7 613.7, 608.0 620.1, 596.7 612.6 C 592.7 609.9, 588 600.9, 588 595.8 C 588 591.2, 587.3 590.7, 582.6 592.0 C 573.1 594.7, 572.6 608.7, 581.6 617.1 C 591.0 626.0, 614.0 627.6, 627.9 620.4 C 641.9 613.3, 648.0 596.3, 641.6 582.4 C 638.2 575.1, 632.8 571.1, 616.1 563.6 C 596.8 554.9, 592 550.1, 592 540.0 C 592 531.4, 601.0 524.4, 611.0 525.3 C 620.7 526.1, 625.4 530.2, 627.4 539.7 C 628.3 543.7, 629.1 544.2, 632.6 542.9 C 637.8 540.9, 640 538.1, 639.9 533.0 C 639.9 526.6, 637.3 522.7, 630.4 519.4 C 625.4 517.0, 623.3 516.5, 614.1 516.3 C 606.7 516.1, 601.8 516.4, 598 517.5 M 987.2 517.5 C 972.1 521.6, 961.8 531.7, 955.8 548.7 C 952.8 557.1, 952.1 576.1, 954.4 586.3 C 959.9 611.2, 976.6 625, 1001.5 625 C 1025.5 625, 1043.0 611.4, 1048.6 588.3 C 1050.8 579.0, 1050.8 560.6, 1048.6 552 C 1043.8 533.6, 1032.7 521.7, 1016.4 517.5 C 1009.1 515.6, 994.3 515.6, 987.2 517.5 M 113 521 C 113 524.8, 113.1 525.0, 116.2 525.0 C 121.0 525.0, 124.3 527.1, 125.7 531.0 C 127.0 534.7, 127.2 599.2, 125.9 607.9 C 125.1 613.0, 123.3 614.6, 117.3 615.5 C 113.1 616.2, 113 616.3, 113 619.6 L 113 623.1 145.3 622.8 L 177.7 622.5 184.6 618.9 C 189.8 616.2, 192.2 614.3, 194.6 610.7 C 200.7 601.7, 201.3 589.1, 196.2 579.7 C 193.1 574.0, 191.9 572.8, 185.1 569.1 L 179.8 566.2 182.9 565.0 C 186.4 563.5, 192.6 557.0, 194.0 553.3 C 195.6 549.0, 195.1 537.9, 193.1 533.5 C 189.2 525.3, 181.0 520.0, 168.9 518.0 C 165.4 517.4, 151.3 517.0, 137.7 517.0 L 113 517 113 521 M 214 520.8 C 214 524.6, 214.0 524.7, 218.2 525.3 C 221.1 525.6, 223.2 526.7, 224.7 528.4 L 227 531.1 227 570.6 L 227 610.0 224.5 612.5 C 222.7 614.3, 221.0 615, 218.0 615 L 214 615 214 619 L 214 623 236 623 L 258 623 258 619 L 258 615 253.9 615 C 250.9 615, 249.2 614.3, 247.4 612.5 L 245 610.0 245 570.4 C 245 546.5, 245.3 530.1, 245.9 529.0 C 247.0 527.0, 251.9 525, 255.7 525 C 257.8 525, 258.0 524.6, 257.8 521.2 L 257.5 517.5 235.7 517.2 L 214 516.9 214 520.8 M 273.6 517.6 C 273.3 518.0, 273 524.3, 273 531.6 L 273 545 276.9 545 C 280.5 545, 281.0 544.6, 281.5 542.2 C 282.8 535.5, 284.1 532.0, 285.9 529.8 C 287.7 527.5, 288.2 527.4, 307.5 527.1 C 323.5 526.9, 327.0 527.1, 326.3 528.1 C 325.7 529.3, 289.1 584.8, 273.8 607.8 C 270.1 613.5, 269 616.2, 269 619.1 L 269 623 309 623 L 349 623 349 612.6 C 349 606.9, 349.2 600.8, 349.6 599.1 L 350.2 596 345.7 596 C 341.3 596, 341.2 596.0, 340.5 599.7 C 340.1 601.7, 338.9 605.1, 337.9 607.1 C 334.4 613.9, 333.7 614.0, 310.8 613.7 L 290.3 613.5 319.1 570 C 346.6 528.5, 347.9 526.2, 347.9 521.7 L 348 517 311.1 517 C 290.9 517, 274.0 517.3, 273.6 517.6 M 362 520.8 C 362 524.7, 362.0 524.7, 366.3 525.4 C 369.1 525.8, 371.5 527.0, 373.1 528.6 L 375.5 531.1 375.7 569.2 C 375.9 595.3, 375.7 608.2, 374.9 610.0 C 373.7 613.0, 371.1 614.5, 365.7 615.4 C 362.2 616.0, 362 616.3, 362 619.5 L 362 623 381 623 L 400 623 400 619.5 C 400 616.3, 399.7 616.0, 396.2 615.4 C 385.5 613.6, 385.9 615.1, 386.2 574.2 L 386.5 540.5 393.5 551 C 397.4 556.7, 409.9 575.3, 421.3 592.2 L 442.1 623 448.7 623 L 455.3 623 454.6 579.2 C 454.2 551.7, 454.3 534.2, 454.9 532.1 C 456.2 527.7, 458.3 526.2, 464.3 525.3 C 469.1 524.7, 469.1 524.7, 468.8 521.1 L 468.5 517.5 449.2 517.2 L 430 516.9 430 520.8 L 430 524.7 434.7 525.2 C 438.1 525.6, 440.0 526.5, 441.7 528.4 C 443.9 531.0, 444 531.3, 444.0 561.3 C 444.0 577.9, 444.3 592.5, 444.6 593.9 C 445.0 595.3, 444.9 596.0, 444.3 595.6 C 443.7 595.3, 431.4 577.5, 417.0 556.0 L 390.7 517 376.3 517 L 362 517 362 520.8 M 478 520.8 C 478 524.6, 478.0 524.7, 482.2 525.3 C 485.1 525.6, 487.2 526.7, 488.7 528.4 L 491 531.1 491 570.4 C 491 615.2, 491.2 613.7, 482.9 614.9 C 478.6 615.4, 478.4 615.6, 478.1 619.2 L 477.8 623 518.8 623 L 559.8 623 560.4 614.2 C 560.7 609.4, 561.1 603.3, 561.3 600.7 L 561.7 596 557.0 596 L 552.4 596 551.1 601.8 C 550.3 606.0, 549.1 608.4, 546.9 610.5 L 543.8 613.5 526.4 613.8 L 509 614.1 509 593.5 L 509 573.0 526.7 572.7 L 544.5 572.5 544.8 568.2 L 545.1 564 527.0 564 L 509 564 509 545.5 L 509 527 524.5 527 L 540.1 527 542.9 529.8 C 545.0 531.8, 546.1 534.4, 547.0 538.8 C 547.9 543.5, 548.6 544.9, 549.7 544.5 C 550.5 544.2, 552.2 544, 553.5 544 L 556 544 556 530.5 L 556 517 517 517 L 478 517 478 520.8 M 698 520.8 C 698 524.6, 698.1 524.7, 702.0 525.3 C 704.3 525.7, 707.1 527.1, 708.5 528.4 L 711 530.9 711 570.5 L 711 610.0 708.7 612.3 C 707.4 613.6, 704.5 614.9, 702.2 615.3 C 698.1 615.9, 698 616.1, 698 619.5 L 698 623 716.0 623 L 734.1 623 733.8 619.2 C 733.5 615.7, 733.2 615.4, 729.5 614.8 C 721.8 613.6, 721.9 614.6, 722.0 571.6 L 722.0 533.5 726.2 544 C 728.5 549.7, 736.3 569.8, 743.5 588.5 L 756.6 622.5 761.5 622.7 L 766.5 623.0 770.4 612.2 C 772.6 606.3, 780.1 586.2, 787.1 567.5 L 799.9 533.5 799.9 571.8 C 799.9 596.2, 799.6 610.8, 798.9 612.0 C 798.3 613.1, 796.0 614.4, 793.4 615.1 C 789.2 616.1, 789 616.4, 789 619.6 L 789 623 809.3 623 L 829.7 623 830.2 619.7 C 830.5 617.9, 830.6 616.3, 830.5 616.2 C 830.4 616.1, 828.1 615.5, 825.4 615.0 C 819.6 614.0, 817.3 611.6, 816.4 605.6 C 816.1 603.3, 815.9 585.6, 816.1 566.2 L 816.5 531.1 818.8 528.6 C 820.4 526.9, 822.8 525.8, 825.6 525.4 C 830.0 524.7, 830.1 524.7, 829.8 521.1 L 829.5 517.5 812.5 517.5 L 795.6 517.5 780.5 557.7 C 772.2 579.8, 765.2 597.9, 764.9 597.9 C 764.6 597.9, 760.4 587.7, 755.5 575.2 C 750.7 562.7, 743.5 544.5, 739.7 534.7 L 732.8 517 715.4 517 L 698 517 698 520.8 M 838 520.8 C 838 524.6, 838.0 524.7, 842.1 525.2 C 844.4 525.5, 847.2 526.7, 848.3 527.9 C 850.4 529.9, 850.5 531.1, 851 565.2 C 851.4 599.7, 851.5 600.6, 853.8 605.7 C 856.8 612.4, 864.2 619.1, 871.7 622.1 C 880.1 625.4, 900.9 625.4, 909.0 622.2 C 916.3 619.3, 922.4 614.0, 925.7 607.6 L 928.5 602.5 929 567 C 929.3 541.5, 929.8 530.8, 930.7 529.3 C 932.0 527.0, 936.7 525, 940.7 525 C 942.8 525, 943.0 524.6, 942.8 521.2 L 942.5 517.5 923.2 517.2 L 904 516.9 904 520.9 C 904 524.6, 904.2 525, 906.5 525 C 910.2 525, 915.6 527.5, 916.9 529.8 C 918.4 532.7, 918.3 593.5, 916.8 599.7 C 915.4 605.4, 909.9 611.0, 904.3 612.7 C 894.4 615.7, 880.3 613.5, 874.6 608.2 C 868.8 602.7, 868.5 601.3, 868.1 567.4 C 867.7 531.6, 868.1 528.6, 873.5 526.4 C 875.4 525.6, 878.3 525, 880.0 525 C 882.9 525, 883.1 524.8, 882.8 521.2 L 882.5 517.5 860.2 517.2 L 838 516.9 838 520.8 M 1064 520.9 C 1064 524.5, 1064.2 525, 1066.3 525 C 1067.6 525, 1070.1 525.5, 1071.9 526.1 C 1077.7 528.1, 1078 529.7, 1078 570.5 C 1078 615.0, 1078.3 613.6, 1067.7 615.4 C 1064.2 616.0, 1064 616.3, 1064 619.4 C 1064 622.5, 1064.3 622.8, 1067.7 623.4 C 1072.0 624.2, 1145.9 623.8, 1146.5 622.9 C 1146.6 622.6, 1147.1 615.3, 1147.5 606.7 L 1148.2 591 1143.7 591 C 1138.7 591, 1139.0 590.4, 1137.3 600.5 C 1136.4 606.2, 1133.5 611.4, 1130.5 612.8 C 1128.8 613.5, 1122.0 614, 1111.4 614 L 1095 614 1095 572.5 L 1095 531.1 1097.2 528.4 C 1098.9 526.5, 1100.8 525.6, 1104.3 525.2 L 1109.1 524.7 1108.8 521.1 L 1108.5 517.5 1086.2 517.2 L 1064 516.9 1064 520.9 M 1200.1 519.2 C 1199.6 520.4, 1195.5 531.4, 1191.0 543.5 C 1176.5 582.3, 1164.9 610.6, 1162.6 612.7 C 1161.4 613.8, 1158.7 615.0, 1156.6 615.4 C 1153.0 616.0, 1152.8 616.2, 1153.1 619.8 L 1153.5 623.5 1172.5 623.5 L 1191.5 623.5 1191.8 619.8 L 1192.1 616.2 1187.0 615.5 C 1184.2 615.1, 1181.2 614.0, 1180.3 613.2 C 1178.2 611.1, 1179.0 605.4, 1182.7 595.7 L 1185.5 588.5 1204.6 588.2 L 1223.7 587.9 1226.9 596.7 C 1232.6 612.2, 1232.2 614.5, 1223.9 615.1 L 1219.5 615.5 1219.5 619.5 L 1219.5 623.5 1240.7 623.7 L 1262 624.0 1262 620.1 C 1262 616.4, 1261.8 616.3, 1257.2 614.9 C 1251.1 613.0, 1251.5 613.9, 1230.9 559.7 L 1214.7 517 1207.8 517 C 1201.6 517, 1200.8 517.2, 1200.1 519.2 M 1267 520.8 L 1267 524.7 1271.7 525.2 C 1275.1 525.6, 1277.0 526.5, 1278.7 528.4 L 1281 531.1 1281 580.6 C 1281 614.7, 1280.6 631.5, 1279.8 634.7 C 1278.0 641.6, 1272.0 647.4, 1264.7 649.0 L 1259 650.3 1259 654.8 L 1259 659.2 1266.2 658.6 C 1285.6 657.0, 1294.8 648.1, 1297.0 628.6 C 1297.5 624.1, 1297.9 600.3, 1297.9 575.8 L 1298 531.1 1300.2 528.4 C 1301.7 526.7, 1303.8 525.6, 1306.7 525.3 C 1310.9 524.7, 1311 524.6, 1311 520.8 L 1311 517 1289 517 L 1267 517 1267 520.8 M 1360.3 518.7 C 1359.9 519.7, 1357.6 525.6, 1355.2 532 C 1352.7 538.3, 1348.6 549.5, 1345.9 557 C 1338.0 578.8, 1325.3 609.9, 1323.4 612.0 C 1322.5 613.1, 1319.6 614.5, 1317.1 615.2 C 1312.9 616.4, 1312.4 616.8, 1312.1 619.7 L 1311.8 622.9 1331.4 623.2 L 1351.0 623.5 1350.7 619.5 C 1350.5 615.5, 1350.4 615.4, 1345.6 614.9 C 1343.0 614.6, 1340.4 613.7, 1339.8 612.9 C 1338.4 610.8, 1339.5 604.0, 1342.7 595.7 L 1345.5 588.5 1364.6 588.2 L 1383.7 587.9 1387.3 598.0 C 1392.6 612.7, 1392.3 614.1, 1383.7 615.4 C 1379.1 616.1, 1379 616.2, 1379 619.5 C 1379 622.7, 1379.2 623.0, 1382.2 623.0 C 1384.0 623.0, 1388.1 623.3, 1391.4 623.6 C 1394.6 623.9, 1402.9 623.9, 1409.6 623.5 L 1422 622.7 1422 619.5 C 1422 616.5, 1421.6 616.2, 1417.2 614.9 C 1413.3 613.7, 1412.1 612.7, 1410.3 609.5 C 1409.1 607.3, 1400.6 585.5, 1391.4 561.2 L 1374.5 517 1367.7 517 C 1362.1 517, 1360.8 517.3, 1360.3 518.7 M 992.9 526.9 C 978.5 531.3, 972.0 544.8, 972.0 570.5 C 972.0 600.9, 981.3 614.4, 1002.5 614.4 C 1020.5 614.5, 1028.5 605.0, 1031.0 580.5 C 1033.8 553.9, 1027.3 534.8, 1013.5 528.3 C 1008.3 525.9, 998.4 525.2, 992.9 526.9 M 143.2 544.7 L 143.5 562.5 155.7 562.4 C 168.9 562.3, 170.8 561.7, 175.2 555.8 C 177.6 552.6, 178.6 543.4, 176.9 538.3 C 174.1 529.6, 168.8 527.0, 153.7 527.0 L 142.9 527 143.2 544.7 M 1203.0 539.2 C 1201.9 542.8, 1191.6 571.9, 1189.4 577.2 C 1188.8 578.8, 1189.9 579, 1204.3 579 C 1213.0 579, 1220 578.5, 1220 578.0 C 1220 577.5, 1216.8 568.2, 1213.0 557.3 C 1209.1 546.4, 1206.0 536.9, 1206.0 536.2 C 1205.9 533.4, 1204.2 535.2, 1203.0 539.2 M 1363.5 537.7 C 1363.0 539.8, 1352.7 568.6, 1349.2 577.7 C 1348.8 578.7, 1352.3 579, 1364.3 579 C 1373.3 579, 1380 578.6, 1380 578.0 C 1380 577.5, 1376.8 568.3, 1373 557.7 C 1369.1 547.0, 1366 537.7, 1366 537.2 C 1366 534.7, 1364.1 535.1, 1363.5 537.7 M 143 592.9 L 143 614 154.8 614 C 168.1 614, 172.0 613.0, 176.6 608.7 C 182.2 603.4, 183.6 589.4, 179.5 580.6 C 176.3 574.0, 172.4 572.5, 156.7 572.1 L 143 571.8 143 592.9"/></svg>
+      <div class="foot-social">
+        <a href="https://t.me/BiznesMuolaja" target="_blank" rel="noopener" aria-label="Telegram kanal"><span class="badge-tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span></a>
+        <a href="https://instagram.com/biznes_muolaja_biem" target="_blank" rel="noopener" aria-label="Instagram"><span class="badge-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span></a>
+      </div>
+      <div>© <span id="year">2026</span> BieM (Biznes muolaja). <span data-i18n="footerCopy">Barcha huquqlar himoyalangan.</span></div>
+    </div>
+  </footer>
+
+  <a href="https://t.me/FayzullohU" target="_blank" rel="noopener" class="float" aria-label="Telegram: @FayzullohU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-i18n="floatWrite">Yozish</span></a>
+
+  <script>
+    const translations = {
+      "uz": {
+        "addressVal": "Qashqadaryo viloyati, Koson tumani",
+        "c1P": "Savdo va qarzlar kech ko‘rinadi",
+        "c1R": "Kunlik savdo, qoldiq va qarzlar hisoboti telefoningizda.",
+        "c1S": "MoySklad’da savdo, qoldiq va qarzlar hisobini yo‘lga qo‘yib, Telegram-bot hisobotlarini ulaymiz.",
+        "c1Tag": "Ulgurji va chakana savdo",
+        "c2P": "Reviziya va xarajatlar shaffof emas",
+        "c2R": "Yo‘qotish qayerda yuz berayotgani va kim javobgar ekani ko‘rsatilgan reja.",
+        "c2S": "Moliya auditi o‘tkazib, nazorat qoidalarini joriy etamiz.",
+        "c2Tag": "Bir nechta savdo nuqtasi",
+        "c3P": "Mijoz arizalari yo‘qolib ketadi",
+        "c3R": "Har bir ariza kimda va qaysi bosqichda ekani ko‘rinib turadi.",
+        "c3S": "CRM va avtomatik eslatmalar tizimini sozlaymiz.",
+        "c3Tag": "Sotuv va xizmat ko‘rsatish",
+        "caseSub": "Ko‘p uchraydigan uchta vaziyat va ularda nima qilishimiz.",
+        "caseTitle": "Qanday vazifalarni hal qilamiz",
+        "channel": "Telegram kanal",
+        "contSub": "Savolingiz yoki vazifangizni qoldiring, tez orada siz bilan bog‘lanamiz.",
+        "contTitle": "Bog‘lanish va bepul dastlabki tahlil",
+        "docDesc": "Firmalar, korxonalar va savdo obyektlari uchun moliyaviy tahlil, audit, biznesni avtomatlashtirish, Odoo, ERP, CRM va MoySklad joriy etish.",
+        "docTitle": "BieM — Biznes muolaja | Moliya, Audit, Odoo, ERP, CRM va MoySklad",
+        "f1A": "Hajm, foydalanuvchilar soni va kerakli integratsiyalarga qarab dastlabki tahlildan so‘ng belgilanadi.",
+        "f1Q": "Narxi qanday belgilanadi?",
+        "f2A": "Vazifaga qarab bir necha kundan bir necha oygacha.",
+        "f2Q": "Qancha vaqtda yo‘lga qo‘yiladi?",
+        "f3A": "Ha, masofadan va zaruratga qarab joyiga chiqib ishlaymiz.",
+        "f3Q": "Boshqa viloyatlarda ham ishlaysizmi?",
+        "f4A": "Ha, kelishilgan tartibda doimiy texnik qo‘llab-quvvatlash taqdim etamiz.",
+        "f4Q": "Keyinchalik texnik yordam bormi?",
+        "faqTitle": "Tez-tez so‘raladigan savollar",
+        "floatWrite": "Yozish",
+        "footerCopy": "Barcha huquqlar himoyalangan.",
+        "formBtn": "Ariza yuborish",
+        "formErr": "Ariza yuborilmadi. Telefon qiling yoki Telegramda yozing: @FayzullohU",
+        "formMsg": "Biznes yo‘nalishi / savolingiz",
+        "formName": "Ismingiz",
+        "formOk": "Rahmat! Arizangiz muvaffaqiyatli yuborildi. Tez orada bog‘lanamiz.",
+        "formPhone": "Telefon raqamingiz",
+        "formSending": "Yuborilmoqda...",
+        "heroCardTitle": "Nima uchun BieM?",
+        "heroCta1": "Bepul dastlabki tahlil olish",
+        "heroDesc": "Moliya va audit, Odoo, ERP, CRM hamda MoySklad: firmalar, korxonalar va savdo obyektlari uchun hisobni tartibga solamiz va jarayonlarni avtomatlashtiramiz.",
+        "heroPoint1": "Moliya, audit va IT avtomatlashtirish bitta jamoa qo‘lida",
+        "heroPoint2": "Odoo, ERP, CRM va MoySklad’ni biznes modelingizga moslab sozlash",
+        "heroPoint3": "Xodimlarni o‘qitish va keyingi texnik qo‘llab-quvvatlash",
+        "heroPoint4": "Shaffof hisobotlar: savdo, qoldiq, foyda va qarzlar nazoratda",
+        "heroTitle": "Biznesingizni tizimli boshqaring",
+        "lblAddress": "Manzil",
+        "lblEmail": "Email",
+        "lblPhones": "Telefonlar",
+        "lblProb": "Vaziyat",
+        "lblRes": "Sizda nima bo‘ladi",
+        "lblSol": "Nima qilamiz",
+        "ms1": "Ombordagi qoldiqlar, reviziya, tannarx va harakat nazorati",
+        "ms2": "Chakana (kassa) va ulgurji sotuvlar, qaytarimlar hamda buyurtmalar hisobi",
+        "ms3": "Mijozlar va yetkazib beruvchilar bo‘yicha qarzlar nazorati",
+        "ms4": "Telegram-bot orqali kunlik savdo, qoldiq va qarzdorlik hisobotlari (Excel eksport bilan)",
+        "ms5": "Avtomatik eslatma va xabarnomalar (SMS/Telegram), CRM/ERP/Odoo bilan bog‘lash",
+        "msCtaBtn": "Ariza qoldirish",
+        "msCtaDesc": "MoySklad yoki Odoo’ni biznesingizga qanday moslash mumkinligini bepul dastlabki tahlilda ko‘rib chiqamiz.",
+        "msCtaTitle": "Bepul diagnostika",
+        "msDesc": "Chakana va ulgurji savdo, ombor qoldiqlari, kirim-chiqim, kontragentlar qarzdorligi va kassa harakatini bitta tizimda yuritamiz hamda qo‘shimcha integratsiyalar qilamiz.",
+        "msTitle": "MoySklad — savdo, ombor va hisobotlarni avtomatlashtirish",
+        "navContact": "Bog‘lanish",
+        "navFaq": "Savollar",
+        "navProcess": "Jarayon",
+        "navServices": "Xizmatlar",
+        "navSolutions": "Yechimlar",
+        "p1D": "Hozirgi holat, muammolar va ehtiyojlarni qisqa diagnostika qilamiz.",
+        "p1T": "Bepul tahlil",
+        "p2D": "Bosqichlar, muddat va narx bo‘yicha aniq tijorat taklifi beramiz.",
+        "p2T": "Reja va taklif",
+        "p3D": "Odoo, ERP, CRM yoki MoySklad’ni sozlab, kerakli bot va servislarga ulaymiz.",
+        "p3T": "O‘rnatish va integratsiya",
+        "p4D": "Xodimlarni o‘qitamiz va kelishilgan tartibda texnik qo‘llab-quvvatlaymiz.",
+        "p4T": "O‘qitish va yordam",
+        "phMsg": "Qaysi xizmat qiziqtiryapti: MoySklad, Odoo, ERP, CRM, moliya yoki audit?",
+        "phName": "Masalan, Jasur",
+        "prob1D": "Omborda tovar bor, lekin aylanma pul va sof foyda qancha ekani aniq ko‘rinmaydi.",
+        "prob1T": "Pul aylanmasi noaniq",
+        "prob2D": "Ombor qoldiqlari haqiqatga to‘g‘ri kelmaydi, sababsiz tafovutlar chiqadi.",
+        "prob2T": "Reviziyada kamomad",
+        "prob3D": "Foyda va zarar (P&L) qo‘lda, daftar yoki Excel’da kech hisoblanadi.",
+        "prob3T": "Hisobotlar kechikadi",
+        "prob4D": "Mijozlar va yetkazib beruvchilar qarzdorligi o‘z vaqtida eslatilmaydi.",
+        "prob4T": "Qarzlar nazoratdan chiqqan",
+        "probSub": "Agar quyidagi holatlardan birortasi sizga tanish bo‘lsa, tizimlashtirish vaqti kelgan.",
+        "probTitle": "Ko‘p bizneslarda uchraydigan muammolar",
+        "procSub": "Aniq reja va bosqichma-bosqich joriy etish.",
+        "procTitle": "Ishlash jarayonimiz",
+        "r1": "Oylik savdo",
+        "r2": "Sof foyda",
+        "r3": "Ombordagi tafovut",
+        "r4": "Muddati o‘tgan qarz",
+        "s1D": "Cash Flow, P&L, xarajatlar nazorati va moliyaviy rejalashtirishni yo‘lga qo‘yish.",
+        "s1T": "Moliyaviy xizmatlar",
+        "s2D": "Hisob-kitob, ombor qoldiqlari va ichki jarayonlardagi yo‘qotish nuqtalarini aniqlash.",
+        "s2T": "Biznes va moliya auditi",
+        "s3D": "Savdo, ombor, kassa, hisobot va xabarnomalarni bitta qulay tizimga birlashtirish.",
+        "s3T": "Biznesni avtomatlashtirish",
+        "s4D": "Resurslar, ishlab chiqarish, xarid, ombor va moliyani real vaqtda boshqarish.",
+        "s4T": "Odoo va ERP joriy etish",
+        "s5D": "Mijozlar bazasi, bitimlar voronkasi, sotuv bo‘limi samaradorligi va qayta xaridlar.",
+        "s5T": "CRM tizimlarini o‘rnatish",
+        "s6D": "Tizimni biznesingizga moslash, xodimlarni o‘qitish va doimiy qo‘llab-quvvatlash.",
+        "s6T": "Moslashtirish va o‘qitish",
+        "servSub": "Biznesingiz hajmi va sohasiga mos kompleks moliyaviy hamda texnik yechimlar.",
+        "servTitle": "Asosiy xizmatlarimiz",
+        "sheetNote": "Namuna, raqamlar shartli",
+        "sheetTitle": "Biznes ko‘rigi",
+        "stCheck": "Tekshirish",
+        "stOk": "Yaxshi",
+        "stTreat": "Muolaja kerak",
+        "v1": "248 mln so‘m",
+        "v2": "31 mln so‘m",
+        "v3": "4,8 mln so‘m",
+        "v4": "17,2 mln so‘m",
+        "w1D": "Chakana va ulgurji savdo, do‘konlar tarmog‘i, ombor va kassa nazorati.",
+        "w1T": "Savdo obyektlari va do‘konlar",
+        "w2D": "Ishlab chiqarish, xarid, moliya auditi va Odoo/ERP tizimlashtirish.",
+        "w2T": "Firmalar va korxonalar",
+        "w3D": "CRM orqali mijozlar bazasi, arizalar va sotuv bo‘limi boshqaruvi.",
+        "w3T": "Xizmat ko‘rsatish bizneslari",
+        "weekSales": "Haftalik savdo",
+        "whoTitle": "Kimlar bilan ishlaymiz?",
+        "writeTg": "Telegramda yozish"
+      },
+      "ru": {
+        "addressVal": "Кашкадарьинская область, Касанский район",
+        "c1P": "Продажи и долги видны с опозданием",
+        "c1R": "Ежедневный отчёт по продажам, остаткам и долгам в вашем телефоне.",
+        "c1S": "Налаживаем учёт продаж, остатков и долгов в МойСклад и подключаем отчёты в Telegram-боте.",
+        "c1Tag": "Опт и розница",
+        "c2P": "Ревизии и расходы непрозрачны",
+        "c2R": "План, где видно, откуда идут потери и кто за что отвечает.",
+        "c2S": "Проводим финансовый аудит и вводим правила контроля.",
+        "c2Tag": "Несколько торговых точек",
+        "c3P": "Заявки клиентов теряются",
+        "c3R": "Видно, у кого каждая заявка и на каком она этапе.",
+        "c3S": "Настраиваем CRM и автоматические напоминания.",
+        "c3Tag": "Продажи и услуги",
+        "caseSub": "Три частые ситуации и что мы в них делаем.",
+        "caseTitle": "Какие задачи мы решаем",
+        "channel": "Telegram-канал",
+        "contSub": "Оставьте заявку, и мы свяжемся с вами в ближайшее время.",
+        "contTitle": "Контакты и бесплатный разбор",
+        "docDesc": "Финансовый анализ, аудит, автоматизация бизнеса и внедрение Odoo, ERP, CRM и МойСклад для компаний и торговых объектов.",
+        "docTitle": "BieM — Biznes muolaja | Финансы, аудит, Odoo, ERP, CRM и МойСклад",
+        "f1A": "Стоимость определяется после первичного анализа — в зависимости от объема, числа пользователей и интеграций.",
+        "f1Q": "Как формируется стоимость?",
+        "f2A": "В зависимости от задачи — от нескольких дней до нескольких месяцев.",
+        "f2Q": "Сколько времени занимает внедрение?",
+        "f3A": "Да, работаем удаленно и при необходимости с выездом на объект.",
+        "f3Q": "Работаете ли вы с другими регионами?",
+        "f4A": "Да, предоставляем сопровождение по согласованному формату.",
+        "f4Q": "Есть ли дальнейшая техподдержка?",
+        "faqTitle": "Часто задаваемые вопросы",
+        "floatWrite": "Написать",
+        "footerCopy": "Все права защищены.",
+        "formBtn": "Отправить заявку",
+        "formErr": "Заявка не отправлена. Позвоните нам или напишите в Telegram: @FayzullohU",
+        "formMsg": "Направление бизнеса / вопрос",
+        "formName": "Ваше имя",
+        "formOk": "Спасибо! Ваша заявка успешно отправлена. Скоро свяжемся с вами.",
+        "formPhone": "Ваш телефон",
+        "formSending": "Отправка...",
+        "heroCardTitle": "Почему BieM?",
+        "heroCta1": "Бесплатный первичный разбор",
+        "heroDesc": "Финансы и аудит, Odoo, ERP, CRM и МойСклад: наводим порядок в учёте и автоматизируем процессы компаний, предприятий и торговых объектов.",
+        "heroPoint1": "Финансы, аудит и IT-автоматизация в одной команде",
+        "heroPoint2": "Настройка Odoo, ERP, CRM и МойСклад под вашу бизнес-модель",
+        "heroPoint3": "Обучение сотрудников и дальнейшая техподдержка",
+        "heroPoint4": "Прозрачная отчётность: продажи, остатки, прибыль и долги",
+        "heroTitle": "Управляйте бизнесом системно",
+        "lblAddress": "Адрес",
+        "lblEmail": "Email",
+        "lblPhones": "Телефоны",
+        "lblProb": "Ситуация",
+        "lblRes": "Что вы получаете",
+        "lblSol": "Что делаем",
+        "ms1": "Контроль остатков, ревизии, себестоимости и движения товара",
+        "ms2": "Учёт розничных (касса) и оптовых продаж, возвратов и заказов",
+        "ms3": "Контроль задолженностей клиентов и поставщиков",
+        "ms4": "Ежедневные отчёты в Telegram-боте (с экспортом в Excel)",
+        "ms5": "Автоматические уведомления (SMS/Telegram) и связь с CRM/ERP/Odoo",
+        "msCtaBtn": "Оставить заявку",
+        "msCtaDesc": "На бесплатном разборе покажем, как адаптировать МойСклад или Odoo под ваш бизнес.",
+        "msCtaTitle": "Бесплатная диагностика",
+        "msDesc": "Розничная и оптовая торговля, складские остатки, приход-расход, долги контрагентов и касса в одной системе с дополнительными интеграциями.",
+        "msTitle": "МойСклад — автоматизация торговли, склада и отчётов",
+        "navContact": "Контакты",
+        "navFaq": "Вопросы",
+        "navProcess": "Процесс",
+        "navServices": "Услуги",
+        "navSolutions": "Решения",
+        "p1D": "Коротко диагностируем текущее состояние, задачи и узкие места.",
+        "p1T": "Бесплатный разбор",
+        "p2D": "Даём чёткое коммерческое предложение по этапам, срокам и стоимости.",
+        "p2T": "План и предложение",
+        "p3D": "Настраиваем Odoo, ERP, CRM или МойСклад и подключаем ботов/сервисы.",
+        "p3T": "Внедрение и интеграции",
+        "p4D": "Обучаем сотрудников и сопровождаем систему по согласованному регламенту.",
+        "p4T": "Обучение и поддержка",
+        "phMsg": "Что вас интересует: МойСклад, Odoo, ERP, CRM, финансы или аудит?",
+        "phName": "Например, Жасур",
+        "prob1D": "Товар на складе есть, но сколько оборотных денег и чистой прибыли — непонятно.",
+        "prob1T": "Неясный денежный поток",
+        "prob2D": "Остатки не сходятся с фактом, появляются необъяснимые расхождения.",
+        "prob2T": "Недостачи при ревизии",
+        "prob3D": "Прибыль и убытки (P&L) считаются вручную в тетради или Excel с задержкой.",
+        "prob3T": "Отчёты запаздывают",
+        "prob4D": "Задолженности клиентов и поставщиков не отслеживаются вовремя.",
+        "prob4T": "Долги без контроля",
+        "probSub": "Если вы узнаёте себя хотя бы в одном пункте — пора выстраивать систему.",
+        "probTitle": "Частые проблемы в бизнесе",
+        "procSub": "Чёткий план и поэтапное внедрение.",
+        "procTitle": "Как мы работаем",
+        "r1": "Продажи за месяц",
+        "r2": "Чистая прибыль",
+        "r3": "Расхождение по складу",
+        "r4": "Просроченный долг",
+        "s1D": "Внедрение Cash Flow, P&L, контроля расходов и финансового планирования.",
+        "s1T": "Финансовые услуги",
+        "s2D": "Выявление точек потерь в учёте, остатках и внутренних процессах.",
+        "s2T": "Бизнес и финансовый аудит",
+        "s3D": "Объединение продаж, склада, кассы, отчётов и уведомлений в единую систему.",
+        "s3T": "Автоматизация бизнеса",
+        "s4D": "Управление ресурсами, производством, закупками, складом и финансами в реальном времени.",
+        "s4T": "Внедрение Odoo и ERP",
+        "s5D": "База клиентов, воронка сделок, эффективность отдела продаж и повторные продажи.",
+        "s5T": "Установка CRM-систем",
+        "s6D": "Настройка под ваши процессы, обучение команды и постоянная поддержка.",
+        "s6T": "Адаптация и обучение",
+        "servSub": "Комплексные финансовые и технические решения под масштаб вашего бизнеса.",
+        "servTitle": "Основные услуги",
+        "sheetNote": "Пример, цифры условные",
+        "sheetTitle": "Осмотр бизнеса",
+        "stCheck": "Проверить",
+        "stOk": "В норме",
+        "stTreat": "Нужно лечить",
+        "v1": "248 млн сум",
+        "v2": "31 млн сум",
+        "v3": "4,8 млн сум",
+        "v4": "17,2 млн сум",
+        "w1D": "Розница и опт, сети магазинов, контроль склада и кассы.",
+        "w1T": "Торговые объекты и магазины",
+        "w2D": "Производство, закупки, финансовый аудит и внедрение Odoo/ERP.",
+        "w2T": "Компании и предприятия",
+        "w3D": "База клиентов, заявки и управление отделом продаж в CRM.",
+        "w3T": "Сфера услуг",
+        "weekSales": "Продажи за неделю",
+        "whoTitle": "С кем мы работаем?",
+        "writeTg": "Написать в Telegram"
+      },
+      "en": {
+        "addressVal": "Koson district, Kashkadarya region, Uzbekistan",
+        "c1P": "Sales and debts show up too late",
+        "c1R": "A daily sales, stock and debt report on your phone.",
+        "c1S": "We set up sales, stock and debt tracking in MoySklad and connect Telegram bot reports.",
+        "c1Tag": "Wholesale and retail",
+        "c2P": "Stock counts and expenses are unclear",
+        "c2R": "A plan showing where losses happen and who is responsible.",
+        "c2S": "We run a financial audit and introduce control rules.",
+        "c2Tag": "Several sales points",
+        "c3P": "Customer requests get lost",
+        "c3R": "You see who owns each request and what stage it is at.",
+        "c3S": "We configure a CRM with automatic reminders.",
+        "c3Tag": "Sales and services",
+        "caseSub": "Three common situations and what we do about them.",
+        "caseTitle": "Problems we solve",
+        "channel": "Telegram channel",
+        "contSub": "Leave your details and we will get back to you shortly.",
+        "contTitle": "Contact & Free Assessment",
+        "docDesc": "Financial analysis, audit, business automation and Odoo, ERP, CRM and MoySklad implementation for companies and retailers.",
+        "docTitle": "BieM — Biznes muolaja | Finance, Audit, Odoo, ERP, CRM and MoySklad",
+        "f1A": "Pricing is set after an initial assessment based on scope, user count, and required integrations.",
+        "f1Q": "How is pricing determined?",
+        "f2A": "Depending on the scope — from a few days to several months.",
+        "f2Q": "How long does implementation take?",
+        "f3A": "Yes, we work remotely and on-site when required.",
+        "f3Q": "Do you work in other regions?",
+        "f4A": "Yes, we offer ongoing support on an agreed basis.",
+        "f4Q": "Is technical support available afterward?",
+        "faqTitle": "Frequently Asked Questions",
+        "floatWrite": "Message",
+        "footerCopy": "All rights reserved.",
+        "formBtn": "Send Request",
+        "formErr": "Your request was not sent. Call us or message us on Telegram: @FayzullohU",
+        "formMsg": "Business type / question",
+        "formName": "Your name",
+        "formOk": "Thank you! Your request has been sent. We will contact you soon.",
+        "formPhone": "Phone number",
+        "formSending": "Sending...",
+        "heroCardTitle": "Why BieM?",
+        "heroCta1": "Get a Free Initial Assessment",
+        "heroDesc": "Finance and audit, Odoo, ERP, CRM and MoySklad: we put the books in order and automate processes for companies, enterprises and retailers.",
+        "heroPoint1": "Finance, audit, and IT automation under one team",
+        "heroPoint2": "Custom Odoo, ERP, CRM, and MoySklad setup for your business model",
+        "heroPoint3": "Staff training and ongoing technical support",
+        "heroPoint4": "Transparent reporting: sales, stock, profit, and debts in control",
+        "heroTitle": "Run your business as a system",
+        "lblAddress": "Location",
+        "lblEmail": "Email",
+        "lblPhones": "Phones",
+        "lblProb": "Situation",
+        "lblRes": "What you get",
+        "lblSol": "What we do",
+        "ms1": "Real-time stock levels, audits, cost price, and movement control",
+        "ms2": "Retail (POS) and wholesale sales, returns, and order tracking",
+        "ms3": "Customer and supplier debt management",
+        "ms4": "Daily sales, stock, and debt reports via Telegram bot (with Excel export)",
+        "ms5": "Automated reminders (SMS/Telegram) and CRM/ERP/Odoo integration",
+        "msCtaBtn": "Submit Request",
+        "msCtaDesc": "In a free initial assessment, we will show how MoySklad or Odoo can fit your business.",
+        "msCtaTitle": "Free diagnostics",
+        "msDesc": "Manage retail and wholesale sales, stock balances, receipts, debts, and cash flow in a single system with custom integrations.",
+        "msTitle": "MoySklad — Retail, Inventory & Reporting Automation",
+        "navContact": "Contact",
+        "navFaq": "FAQ",
+        "navProcess": "Process",
+        "navServices": "Services",
+        "navSolutions": "Solutions",
+        "p1D": "Brief diagnostics of current operations, pain points, and goals.",
+        "p1T": "Free Assessment",
+        "p2D": "Clear commercial proposal with milestones, timeline, and pricing.",
+        "p2T": "Plan & Proposal",
+        "p3D": "Configuring Odoo, ERP, CRM, or MoySklad and connecting bots/services.",
+        "p3T": "Setup & Integration",
+        "p4D": "Staff onboarding and ongoing support under an agreed schedule.",
+        "p4T": "Training & Support",
+        "phMsg": "Which service interests you: MoySklad, Odoo, ERP, CRM, finance, or audit?",
+        "phName": "e.g., Jasur",
+        "prob1D": "Inventory sits in the warehouse, yet true cash flow and net profit remain unclear.",
+        "prob1T": "Unclear cash flow",
+        "prob2D": "Stock records do not match reality, leading to unexplained shortages.",
+        "prob2T": "Inventory discrepancies",
+        "prob3D": "Profit and loss (P&L) are calculated manually in notebooks or Excel too late.",
+        "prob3T": "Delayed reporting",
+        "prob4D": "Customer and supplier balances are not tracked or reminded on time.",
+        "prob4T": "Uncontrolled debts",
+        "probSub": "If any of these sound familiar, it is time to build a structured system.",
+        "probTitle": "Common Business Challenges",
+        "procSub": "Clear roadmap and step-by-step implementation.",
+        "procTitle": "How We Work",
+        "r1": "Monthly sales",
+        "r2": "Net profit",
+        "r3": "Stock discrepancy",
+        "r4": "Overdue debt",
+        "s1D": "Cash Flow, P&L, expense control, and structured financial planning.",
+        "s1T": "Financial Services",
+        "s2D": "Identifying leakages in accounting, inventory, and internal workflows.",
+        "s2T": "Business & Financial Audit",
+        "s3D": "Unifying sales, inventory, cash desks, reporting, and alerts in one system.",
+        "s3T": "Business Automation",
+        "s4D": "Real-time management of resources, production, procurement, stock, and finance.",
+        "s4T": "Odoo & ERP Implementation",
+        "s5D": "Customer database, sales pipeline, team performance, and repeat purchases.",
+        "s5T": "CRM Setup",
+        "s6D": "Tailoring workflows, training your staff, and providing ongoing support.",
+        "s6T": "Customization & Training",
+        "servSub": "Comprehensive financial and technical solutions tailored to your business scale.",
+        "servTitle": "Core Services",
+        "sheetNote": "Sample, figures are illustrative",
+        "sheetTitle": "Business check-up",
+        "stCheck": "Check",
+        "stOk": "Healthy",
+        "stTreat": "Needs care",
+        "v1": "UZS 248M",
+        "v2": "UZS 31M",
+        "v3": "UZS 4.8M",
+        "v4": "UZS 17.2M",
+        "w1D": "Stores, retail chains, warehouse, and POS control.",
+        "w1T": "Retail & Wholesale",
+        "w2D": "Production, procurement, financial audit, and Odoo/ERP systems.",
+        "w2T": "Companies & Enterprises",
+        "w3D": "CRM-based client tracking, inquiries, and sales management.",
+        "w3T": "Service Businesses",
+        "weekSales": "Sales this week",
+        "whoTitle": "Who We Work With",
+        "writeTg": "Message us on Telegram"
+      }
+    };
+
+    const store = {
+      get(){ try { return localStorage.getItem('biem_lang'); } catch { return null; } },
+      set(v){ try { localStorage.setItem('biem_lang', v); } catch {} }
+    };
+    let currentLang = 'uz';
+
+    function applyLanguage(lang) {
+      currentLang = translations[lang] ? lang : 'uz';
+      const dict = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.docTitle;
+      document.querySelector('meta[name="description"]').content = dict.docDesc;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = dict[el.dataset.i18nPlaceholder]; });
+      document.getElementById('langLabel').textContent = currentLang.toUpperCase();
+      document.querySelectorAll('.lang-menu button').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+    }
+
+    const lang = document.getElementById('lang');
+    const langBtn = document.getElementById('langBtn');
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    const setLangMenu = open => { lang.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', open); };
+    const setNav = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+
+    langBtn.addEventListener('click', () => { setNav(false); setLangMenu(!lang.classList.contains('open')); });
+    menuBtn.addEventListener('click', () => { setLangMenu(false); setNav(!nav.classList.contains('open')); });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+    document.querySelectorAll('.lang-menu button').forEach(b => b.addEventListener('click', () => {
+      applyLanguage(b.dataset.lang); store.set(currentLang); setLangMenu(false);
+    }));
+    document.addEventListener('click', e => { if (!lang.contains(e.target)) setLangMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { setLangMenu(false); setNav(false); } });
+
+    const form = document.getElementById('form');
+    const statusEl = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = translations[currentLang].formSending;
+      statusEl.className = 'status';
+      let ok = false;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        ok = (await res.json()).success === true;
+      } catch {}
+      const dict = translations[currentLang];
+      statusEl.className = 'status ' + (ok ? 'success' : 'error');
+      statusEl.textContent = ok ? dict.formOk : dict.formErr;
+      if (ok) form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = dict.formBtn;
+    });
+
+    // Suzuvchi tugma bosh qism va aloqa bo'limida yashirinadi (matnni to'smasligi uchun)
+    if ('IntersectionObserver' in window) {
+      const seen = new Set(), floatBtn = document.querySelector('.float');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
+        floatBtn.classList.toggle('hide', seen.size > 0);
+      });
+      io.observe(document.querySelector('.hero'));
+      io.observe(document.getElementById('contact'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // biznesmuolaja.uz/?lang=ru ko'rinishidagi havola ruscha ochiladi
+    applyLanguage(new URLSearchParams(location.search).get('lang') || store.get() || 'uz');
+  </script>
+</body>
+</html>
